@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jim Turk case file</title>
-<meta name="claude:search" content="A bilingual Arabic and English interactive website for a university mobile forensics case study, where penguin is a code word: the examination of a Samsung Galaxy S7 with Magnet AXIOM. Visitors search and filter a timeline of evidence, weigh the evidence behind each allegation, replay recovered chats, test a claim against photo metadata, compare acquisition types and take a quiz. Styled like an evidence locker: olive green, paper beige, black and copper evidence tags.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23343D32'/%3E%3Crect x='20' y='10' width='24' height='44' rx='5' fill='none' stroke='%23D8D0BD' stroke-width='4'/%3E%3Ccircle cx='40' cy='42' r='10' fill='%23A67C52'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A bilingual Arabic and English interactive website for a university mobile forensics case study, where penguin is a code word: the examination of a Samsung Galaxy S7 with Magnet AXIOM. Visitors search and filter a timeline of evidence, weigh the evidence behind each allegation, replay recovered chats, test a claim against photo metadata, compare acquisition types and take a quiz. Styled like a night-shift case file: deep navy, sand paper, red evidence seals and sage for confirmed findings.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23001427'/%3E%3Crect x='20' y='10' width='24' height='44' rx='5' fill='none' stroke='%23f4d58d' stroke-width='4'/%3E%3Ccircle cx='40' cy='42' r='10' fill='%23bf0603'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
-/* IDEA an evidence locker: olive case folders, paper-beige forms, copper evidence tags
-   COLOUR (Daniah's palette) olive #343D32, black #171A17, paper #D8D0BD, grey #77786F, copper #A67C52
-   contrast: paper on olive 7.6:1, black on paper 12:1, black on copper 5:1, copper text on paper uses #6f4c2b (5.3:1) */
+/* IDEA a night-shift case file: navy evidence room, sand case paper, red evidence seals, sage for confirmed findings
+   COLOUR (Daniah's palette) navy #001427, sage #708d81, sand #f4d58d, red #bf0603, dark red #8d0801
+   contrast: sand on navy 13:1, navy on sand-paper 17:1, white on red 6.4:1, dark red on paper 9:1, navy on sage 5:1 */
 :root{color-scheme:light dark;
---ol:#343D32;--bk:#171A17;--pp:#D8D0BD;--gr:#77786F;--cu:#A67C52;
---bg:light-dark(#D8D0BD,#171A17);--ink:light-dark(#171A17,#E4DDCC);--mut:light-dark(#4b4c45,#a9aa9f);
---card:light-dark(#e6e0d2,#22271f);--card2:light-dark(#cfc6b0,#2b3128);--line:light-dark(#b9b09a,#3a4136);
---cut:light-dark(#6f4c2b,#c99a6c);--hero:#343D32}
+--ol:#001427;--bk:#000d1a;--pp:#f4d58d;--gr:#708d81;--cu:#bf0603;--sg:#708d81;--dr:#8d0801;
+--bg:light-dark(#fbf5e6,#001427);--ink:light-dark(#001427,#f6ecd0);--mut:light-dark(#3d4f5c,#a9bcb3);
+--card:light-dark(#f6e7bd,#0a2238);--card2:light-dark(#ecd9a3,#13304a);--line:light-dark(#dcc68a,#23405a);
+--cut:light-dark(#8d0801,#f4d58d);--hero:#001427}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -35,8 +35,9 @@ button{cursor:pointer}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin-inline:auto}
 .alt{background:var(--card)}
-.dark{background:var(--ol);color:#ECE6D8}
-.dark .mut{color:#c6c1b2}
+.dark{background:#8d0801;color:#fbefd0}
+.dark .mut{color:#f1d3c8}
+.dark .tag{background:#f4d58d;color:#001427}
 .mut{color:var(--mut)}
 .lead{font-size:clamp(17px,1.6vw,19px)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(18px,3vw,40px);align-items:start}
@@ -44,43 +45,43 @@ button{cursor:pointer}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
 .alt .card{background:var(--bg)}
 .btn{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:500}
-.btn.pri{background:var(--cu);color:#171A17;border-color:var(--cu);font-weight:700}
+.btn.pri{background:var(--cu);color:#fff;border-color:var(--cu);font-weight:700}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:15px}
-.chip[aria-pressed=true]{background:var(--ol);color:#ECE6D8;border-color:var(--ol)}
-.tag{display:inline-block;font:500 13px/1.4 "IBM Plex Sans Arabic","IBM Plex Mono",sans-serif;padding:2px 8px;border-radius:4px;background:var(--cu);color:#171A17;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--sg);color:#001427;border-color:var(--sg);font-weight:700}
+.tag{display:inline-block;font:500 13px/1.4 "IBM Plex Sans Arabic","IBM Plex Mono",sans-serif;padding:2px 8px;border-radius:4px;background:var(--cu);color:#fff;white-space:nowrap}
 /* header */
-header{position:sticky;top:0;z-index:20;background:var(--bk);color:#E4DDCC;border-bottom:1px solid #2c3229}
+header{position:sticky;top:0;z-index:20;background:var(--bk);color:#f6ecd0;border-bottom:1px solid #12283d}
 .hd{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:1340px;margin-inline:auto}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
 .brand svg{width:30px;height:30px;flex:none}
 .nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-.nav a{flex:none;color:#cfc8b6;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:15px}
-.nav a:hover{background:#2a2f27;color:#fff}
-#lang{min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid var(--cu);background:transparent;color:#E4DDCC;font-weight:700;flex:none}
+.nav a{flex:none;color:#c9d3cf;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:15px}
+.nav a:hover{background:#12283d;color:#fff}
+#lang{min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid var(--cu);background:transparent;color:#f6ecd0;font-weight:700;flex:none}
 @media(max-width:860px){.nav{display:none}}
 /* hero */
-.hero{background:var(--hero);color:#ECE6D8;padding-block:clamp(30px,4.5vw,60px)}
+.hero{background:var(--hero);color:#f6ecd0;padding-block:clamp(30px,4.5vw,60px)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
-.hero h1{color:#F2EDE0}
-.hero .lead{color:#ddd7c7}
-.verdict{border-inline-start:4px solid var(--cu);padding:10px 16px;background:#2b3229;border-radius:0 8px 8px 0;margin:18px 0}
+.hero h1{color:#fff6dc}
+.hero .lead{color:#e3e3d6}
+.verdict{border-inline-start:4px solid var(--cu);padding:10px 16px;background:#0b2238;border-radius:0 8px 8px 0;margin:18px 0}
 html[dir=ltr] .verdict{border-radius:8px 0 0 8px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:20px}
-.fig{border-top:2px solid var(--cu);padding-top:8px}
-.fig b{display:block;font:500 clamp(24px,2.6vw,32px)/1.1 "IBM Plex Mono",monospace;color:#F2EDE0}
-.fig span{font-size:14px;color:#cfc8b6}
-.lab{background:#262c24;border:1px solid #4a5346;border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center}
+.fig{border-top:2px solid #f4d58d;padding-top:8px}
+.fig b{display:block;font:500 clamp(24px,2.6vw,32px)/1.1 "IBM Plex Mono",monospace;color:#fff6dc}
+.fig span{font-size:14px;color:#c9d3cf}
+.lab{background:#0a1f33;border:1px solid #23405a;border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center}
 @media(max-width:480px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:150px;margin-inline:auto}}
 .cats{display:grid;gap:7px}
 .cat{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:14px}
-.cat .tr{height:12px;background:#3a4237;border-radius:3px;overflow:hidden}
-.cat i{display:block;height:100%;background:var(--cu);width:0;transition:width .9s ease}
-.cat em{font:500 13px "IBM Plex Mono",monospace;font-style:normal;text-align:end;color:#F2EDE0}
+.cat .tr{height:12px;background:#17324d;border-radius:3px;overflow:hidden}
+.cat i{display:block;height:100%;background:#f4d58d;width:0;transition:width .9s ease}
+.cat em{font:500 13px "IBM Plex Mono",monospace;font-style:normal;text-align:end;color:#fff6dc}
 .labbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;grid-column:1/-1}
-#scanst{font:500 13px "IBM Plex Mono",monospace;color:#cfc8b6}
+#scanst{font:500 13px "IBM Plex Mono",monospace;color:#c9d3cf}
 /* people */
 .person{display:grid;gap:4px}
 .person h3{margin:0}
@@ -89,15 +90,15 @@ html[dir=ltr] .verdict{border-radius:8px 0 0 8px}
 .steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
 .step{flex:1 0 120px;scroll-snap-align:start;min-height:64px;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:14.5px;line-height:1.35}
 .step b{display:block;font:500 13px "IBM Plex Mono",monospace;color:var(--cut)}
-.step[aria-selected=true]{background:var(--ol);color:#ECE6D8;border-color:var(--ol)}
-.step[aria-selected=true] b{color:var(--cu)}
+.step[aria-selected=true]{background:var(--sg);color:#001427;border-color:var(--sg);font-weight:700}
+.step[aria-selected=true] b{color:#001427}
 .sdet{margin-top:14px;min-height:130px}
 .acq{display:grid;gap:10px;margin-top:14px}
 .acq .row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
 .acq .tr{height:16px;background:var(--card2);border-radius:4px;overflow:hidden}
 .acq i{display:block;height:100%;background:var(--ol);transition:width .5s}
-:root[data-theme=dark] .acq i{background:var(--cu)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .acq i{background:var(--cu)}}
+:root[data-theme=dark] .acq i{background:var(--sg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .acq i{background:var(--sg)}}
 .src{display:grid;gap:10px}
 .src div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
 /* explorer */
@@ -108,8 +109,8 @@ html[dir=ltr] .verdict{border-radius:8px 0 0 8px}
 .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:12px 0 4px}
 .mo{height:54px;background:var(--card2);border-radius:4px;position:relative;display:flex;align-items:flex-end;justify-content:center}
 .mo i{display:block;width:70%;background:var(--ol);border-radius:3px 3px 0 0}
-:root[data-theme=dark] .mo i{background:var(--cu)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mo i{background:var(--cu)}}
+:root[data-theme=dark] .mo i{background:var(--sg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mo i{background:var(--sg)}}
 .mol{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font:12.5px/1.2 "IBM Plex Mono",monospace;color:var(--mut);text-align:center}
 .evl{display:grid;gap:8px;margin-top:16px}
 .ev{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
@@ -123,25 +124,25 @@ html[dir=ltr] .verdict{border-radius:8px 0 0 8px}
 @media(max-width:760px){.al{grid-template-columns:minmax(0,1fr)}}
 .al h3{font-size:18px}
 .vd{display:inline-block;font-weight:700;font-size:14px;padding:3px 10px;border-radius:5px;margin-bottom:8px}
-.v-sup{background:var(--ol);color:#ECE6D8}
-.v-con{background:var(--bk);color:#ECE6D8;outline:1px solid var(--gr)}
-.v-part{background:var(--cu);color:#171A17}
+.v-sup{background:#708d81;color:#001427}
+.v-con{background:#8d0801;color:#fff}
+.v-part{background:#f4d58d;color:#001427;outline:1px solid #c9a94f}
 .v-no{background:transparent;border:1.5px solid var(--gr);color:var(--ink)}
 .wl{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .wl label{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.45;cursor:pointer;min-height:32px}
-.wl input{width:20px;height:20px;accent-color:var(--ol);flex:none;margin-top:2px}
+.wl input{width:20px;height:20px;accent-color:var(--sg);flex:none;margin-top:2px}
 .meter{height:12px;background:var(--card2);border-radius:6px;overflow:hidden;margin:10px 0 4px}
-.meter i{display:block;height:100%;background:var(--cu);transition:width .35s}
+.meter i{display:block;height:100%;background:var(--sg);transition:width .35s}
 .mlab{font-size:14px;color:var(--mut)}
 /* chat */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.phone{background:var(--bk);border-radius:28px;padding:14px 10px;max-width:440px;margin-inline:auto;border:2px solid #3a4136}
-.scr{background:#e9e4d7;border-radius:18px;height:520px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;color:#171A17}
-.chd{font-weight:700;font-size:14px;color:#E4DDCC;text-align:center;padding:2px 0 10px}
+.phone{background:var(--bk);border-radius:28px;padding:14px 10px;max-width:440px;margin-inline:auto;border:2px solid #23405a}
+.scr{background:#fbf5e6;border-radius:18px;height:520px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;color:#001427}
+.chd{font-weight:700;font-size:14px;color:#f6ecd0;text-align:center;padding:2px 0 10px}
 .msg{max-width:82%;padding:8px 11px;border-radius:12px;font-size:14.5px;line-height:1.45;direction:ltr;text-align:left}
-.msg small{display:block;font:12.5px "IBM Plex Mono",monospace;color:#5a5b53;margin-bottom:2px}
+.msg small{display:block;font:12.5px "IBM Plex Mono",monospace;color:#3d4f5c;margin-bottom:2px}
 .msg.l{align-self:flex-start;background:#fff}
-.msg.r{align-self:flex-end;background:#c9d1bf}
+.msg.r{align-self:flex-end;background:#d3e0d9}
 .msg.flag{outline:2px solid var(--cu)}
 .msg img{border-radius:8px;margin-top:6px;max-height:140px}
 .msg.hid{display:none}
@@ -176,17 +177,17 @@ input[type=range]{accent-color:var(--cu);min-height:30px}
 .qq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 .opts{display:grid;gap:8px;margin-top:8px}
 .opts button{text-align:start;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px}
-.opts button.ok{background:var(--ol);color:#ECE6D8;border-color:var(--ol)}
-.opts button.bad{background:var(--bk);color:#ECE6D8;text-decoration:line-through}
+.opts button.ok{background:#708d81;color:#001427;border-color:#708d81;font-weight:700}
+.opts button.bad{background:#8d0801;color:#fff;text-decoration:line-through}
 .fb{margin-top:8px;font-size:15px}
 #score{font:500 18px "IBM Plex Mono",monospace}
 /* lightbox */
 dialog{border:0;padding:0;background:transparent;max-width:min(1100px,96vw);width:100%}
 dialog::backdrop{background:rgba(10,12,10,.85)}
-.lb{background:var(--bk);color:#E4DDCC;border-radius:12px;overflow:hidden}
+.lb{background:var(--bk);color:#f6ecd0;border-radius:12px;overflow:hidden}
 .lb img{width:100%;max-height:78vh;object-fit:contain;background:#fff}
 .lbb{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px}
-.lbb .btn{background:transparent;color:#E4DDCC;border-color:#4a5346}
+.lbb .btn{background:transparent;color:#f6ecd0;border-color:#23405a}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gal button{flex:0 0 min(260px,70vw);scroll-snap-align:start;border:1px solid var(--line);border-radius:8px;padding:0;background:var(--bg);overflow:hidden;text-align:start}
 .gal img{height:150px;width:100%;object-fit:cover;object-position:top}
@@ -197,7 +198,7 @@ dialog::backdrop{background:rgba(10,12,10,.85)}
 </head>
 <body>
 <header><div class="hd">
-<div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#343D32"/><rect x="20" y="10" width="24" height="44" rx="5" fill="none" stroke="#D8D0BD" stroke-width="4"/><circle cx="40" cy="42" r="10" fill="#A67C52"/></svg><span class="a">ملف قضية تيرك</span><span class="e">Turk case file</span></div>
+<div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#123554"/><rect x="20" y="10" width="24" height="44" rx="5" fill="none" stroke="#f4d58d" stroke-width="4"/><circle cx="40" cy="42" r="10" fill="#bf0603"/></svg><span class="a">ملف قضية تيرك</span><span class="e">Turk case file</span></div>
 <nav class="nav" aria-label="sections">
 <a href="#case"><span class="a">القضية</span><span class="e">Case</span></a>
 <a href="#method"><span class="a">المنهجية</span><span class="e">Method</span></a>
@@ -215,10 +216,10 @@ dialog::backdrop{background:rgba(10,12,10,.85)}
 
 <section class="hero band"><div class="in hgrid">
 <div>
-<span class="tag">FC495 · Samsung Galaxy S7 · SM-G930V</span> <span class="tag" style="background:#D8D0BD"><span class="a">مشروع جامعي · دراسة حالة أكاديمية</span><span class="e">University course project · academic case study</span></span>
+<span class="tag">FC495 · Samsung Galaxy S7 · SM-G930V</span> <span class="tag" style="background:#f4d58d;color:#001427"><span class="a">مشروع جامعي · دراسة حالة أكاديمية</span><span class="e">University course project · academic case study</span></span>
 <h1 style="margin-top:14px"><span class="a">قضية جيم تيرك: الفحص الجنائي لهاتف Galaxy S7</span><span class="e">The Jim Turk case: forensic examination of a Galaxy S7</span></h1>
 <p class="lead"><span class="a">تم فحص هاتف المشتبه به وبياناته السحابية باستخدام Magnet AXIOM للتحقق من بلاغ Crime Stoppers حول نشاط غير مشروع مرتبط بـ«البطاريق»، ومقارنة أقواله في المقابلة بما عُثر عليه.</span><span class="e">The suspect's phone and cloud data were examined with Magnet AXIOM to test a Crime Stoppers tip about illegal activity involving "penguins", and to compare his interview statements with what was found.</span></p>
-<p class="note" style="background:#2b3229;color:#ECE6D8;margin:0 0 14px"><span class="a">هذا المشروع أُعدّ ضمن مقرر التحقيق الجنائي للأجهزة المحمولة (FC495) في الجامعة، على قضية تدريبية. كلمة «البطريق» في القضية كلمة مشفّرة يستخدمها أطرافها للإشارة إلى مادة غير مشروعة، فالقضية ليست عن بطاريق حقيقية.</span><span class="e">This project was prepared for a university Mobile Forensics course (FC495) using a training case. In the case, "penguin" is a code word the people involved use for illegal material, so the case is not about real penguins.</span></p>
+<p class="note" style="background:#0b2238;color:#f6ecd0;margin:0 0 14px"><span class="a">هذا المشروع أُعدّ ضمن مقرر التحقيق الجنائي للأجهزة المحمولة (FC495) في الجامعة، على قضية تدريبية. كلمة «البطريق» في القضية كلمة مشفّرة يستخدمها أطرافها للإشارة إلى مادة غير مشروعة، فالقضية ليست عن بطاريق حقيقية.</span><span class="e">This project was prepared for a university Mobile Forensics course (FC495) using a training case. In the case, "penguin" is a code word the people involved use for illegal material, so the case is not about real penguins.</span></p>
 <div class="verdict"><b class="a">النتيجة:</b><b class="e">Finding:</b> <span class="a">الأدلة تناقض ثلاثة من أقوال تيرك الأربعة، وتدعم ادعاء التواصل عبر الإنترنت والتقاط الصور، بينما لم يثبت ترتيب تسليم فعلي مع ستيف دالاس.</span><span class="e">The evidence contradicts three of Turk's four statements and supports the online-contact and photo allegations; an actual delivery arranged with Steve Dallas was not established.</span></div>
 <div class="figs">
 <div class="fig"><b>11,094</b><span class="a">صورة مستخرجة</span><span class="e">pictures recovered</span></div>
@@ -229,24 +230,24 @@ dialog::backdrop{background:rgba(10,12,10,.85)}
 </div>
 <div class="lab" aria-label="AXIOM processing">
 <svg viewBox="0 0 160 260" role="img" aria-label="Phone sealed in an evidence bag">
-<defs><linearGradient id="bag" x1="0" x2="1"><stop offset="0" stop-color="#e9e3d3" stop-opacity=".22"/><stop offset="1" stop-color="#e9e3d3" stop-opacity=".08"/></linearGradient></defs>
-<rect x="8" y="14" width="144" height="236" rx="6" fill="url(#bag)" stroke="#8d917f" stroke-width="2"/>
-<rect x="8" y="14" width="144" height="20" fill="#A67C52" opacity=".9"/>
-<text x="80" y="29" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#171A17">EVIDENCE · ITEM 1</text>
+<defs><linearGradient id="bag" x1="0" x2="1"><stop offset="0" stop-color="#f4d58d" stop-opacity=".22"/><stop offset="1" stop-color="#f4d58d" stop-opacity=".08"/></linearGradient></defs>
+<rect x="8" y="14" width="144" height="236" rx="6" fill="url(#bag)" stroke="#708d81" stroke-width="2"/>
+<rect x="8" y="14" width="144" height="20" fill="#bf0603" opacity=".9"/>
+<text x="80" y="29" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#fff">EVIDENCE · ITEM 1</text>
 <ellipse cx="84" cy="236" rx="46" ry="6" fill="#000" opacity=".25"/>
-<rect x="40" y="52" width="80" height="168" rx="14" fill="#171A17"/>
-<rect x="44" y="56" width="72" height="160" rx="11" fill="#2a3127"/>
-<rect x="48" y="70" width="64" height="122" rx="3" fill="#343D32"/>
-<path d="M48 70h64v40L48 150z" fill="#4a5446" opacity=".6"/>
-<rect x="70" y="62" width="20" height="3" rx="1.5" fill="#55594f"/>
-<rect x="68" y="200" width="24" height="8" rx="4" fill="#3a4136"/>
-<g id="scanl"><rect x="48" y="70" width="64" height="3" fill="#A67C52"/></g>
-<rect x="96" y="196" width="48" height="40" rx="3" fill="#D8D0BD" transform="rotate(-8 120 216)"/>
-<text x="120" y="214" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="#171A17" transform="rotate(-8 120 216)">SM-G930V</text>
-<text x="120" y="226" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="#6f4c2b" transform="rotate(-8 120 216)">QUICK IMAGE</text>
+<rect x="40" y="52" width="80" height="168" rx="14" fill="#000d1a"/>
+<rect x="44" y="56" width="72" height="160" rx="11" fill="#0d2740"/>
+<rect x="48" y="70" width="64" height="122" rx="3" fill="#123554"/>
+<path d="M48 70h64v40L48 150z" fill="#2a5070" opacity=".6"/>
+<rect x="70" y="62" width="20" height="3" rx="1.5" fill="#3b5a73"/>
+<rect x="68" y="200" width="24" height="8" rx="4" fill="#23405a"/>
+<g id="scanl"><rect x="48" y="70" width="64" height="3" fill="#bf0603"/></g>
+<rect x="96" y="196" width="48" height="40" rx="3" fill="#f4d58d" transform="rotate(-8 120 216)"/>
+<text x="120" y="214" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="#000d1a" transform="rotate(-8 120 216)">SM-G930V</text>
+<text x="120" y="226" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="#8d0801" transform="rotate(-8 120 216)">QUICK IMAGE</text>
 </svg>
 <div>
-<div class="mono" style="font-size:13px;color:#cfc8b6;margin-bottom:8px"><span class="a">تصنيفات AXIOM من صورة الجهاز</span><span class="e">AXIOM categories from the device image</span></div>
+<div class="mono" style="font-size:13px;color:#c9d3cf;margin-bottom:8px"><span class="a">تصنيفات AXIOM من صورة الجهاز</span><span class="e">AXIOM categories from the device image</span></div>
 <div class="cats" id="cats"></div>
 </div>
 <div class="labbar"><button class="btn pri" id="scan" type="button"><span class="a">أعد تشغيل المعالجة</span><span class="e">Re-run processing</span></button><span id="scanst">100%</span></div>
@@ -394,7 +395,7 @@ let L='ar';
 try{L=localStorage.getItem('turk-lang')||'ar'}catch(e){}
 const t=o=>o[L]??o.a;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const bd=s=>String(s).replace(/[A-Za-z0-9][A-Za-z0-9 .,_@\/:'’×\-–]*[A-Za-z0-9]/g,'<bdi>$&</bdi>');
+const bd=s=>String(s).replace(/[A-Za-z0-9\u00C0-\u024F][A-Za-z0-9\u00C0-\u024F .,_@\/:'’×\-–]*[A-Za-z0-9\u00C0-\u024F]/g,'<bdi>$&</bdi>');
 const B=(a,e)=>`<span class="a">${bd(a)}</span><span class="e">${e}</span>`;
 document.querySelectorAll('.a').forEach(el=>{if(!el.children.length)el.innerHTML=bd(esc(el.textContent));});
 
