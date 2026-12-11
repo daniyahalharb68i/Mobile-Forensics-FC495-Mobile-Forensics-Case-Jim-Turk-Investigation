@@ -4,26 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jim Turk case file</title>
-<meta name="claude:search" content="A bilingual Arabic and English interactive website for a university mobile forensics case study, where penguin is a code word: the examination of a Samsung Galaxy S7 with Magnet AXIOM. Visitors search and filter a timeline of evidence, weigh the evidence behind each allegation, replay recovered chats, test a claim against photo metadata, compare acquisition types and take a quiz. Styled like a quiet lab case file: charcoal, ivory paper, sage seals and pale green for confirmed findings.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23252B2A'/%3E%3Crect x='20' y='10' width='24' height='44' rx='5' fill='none' stroke='%23A8B9AC' stroke-width='4'/%3E%3Ccircle cx='40' cy='42' r='10' fill='%234f6a60'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A bilingual Arabic and English interactive website for a university mobile forensics case study, where penguin is a code word: the examination of a Samsung Galaxy S7 with Magnet AXIOM. Visitors search and filter a timeline of evidence, weigh the evidence behind each allegation, replay recovered chats, test a claim against photo metadata, compare acquisition types and take a quiz. Styled like a printed forensic dossier: cream paper, black ink, brick-red evidence seals and beige folders, with a fingerprint-in-phone logo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23202020%22/%3E%3Crect x=%2215%22 y=%225%22 width=%2234%22 height=%2254%22 rx=%228%22 fill=%22none%22 stroke=%22%23F4F0E8%22 stroke-width=%224%22/%3E%3Crect x=%2227%22 y=%2210%22 width=%2210%22 height=%223%22 rx=%221.5%22 fill=%22%23F4F0E8%22/%3E%3CclipPath id=%22sc%22%3E%3Crect x=%2219%22 y=%2216%22 width=%2226%22 height=%2239%22 rx=%223%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url%28%23sc%29%22%3E%3Cpath d=%22M33.30 39.12A2.6 3.6 0 1 0 31.11 39.38 M36.60 41.14A6 8 0 1 0 27.09 40.59 M34.46 48.07A9.5 12.5 0 1 0 23.07 40.28 M44.22 41.81A13 17 0 0 0 19.78 30.19%22 fill=%22none%22 stroke=%22%23A63D35%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap">
 <style>
-/* IDEA a quiet lab case file: charcoal evidence room, ivory report paper, sage seals and pale-green confirmed findings
-   COLOUR (Daniah's palette) charcoal #252B2A, sage #68847A, pale green #A8B9AC, ivory #E9E8DF, grey #777F7B
-   deeper shades for states and text: deep sage #4f6a60 (white text 5.9:1), forest #3f5a50 (ivory text 6.6:1)
-   contrast: ivory on charcoal 12:1, charcoal on ivory 12:1, charcoal on pale green 6.9:1 */
+/* IDEA a printed forensic dossier: cream report paper, black ink, brick-red evidence seals, beige file folders; fingerprint-in-phone mark
+   COLOUR (Daniah's palette) cream #F4F0E8, black #202020, grey #77736C, brick #A63D35, beige #D9CEBC
+   contrast: black on cream 14.6:1, brick on cream 5.9:1, white on brick 6.6:1, cream on black 14.6:1, light brick #e58a80 on dark 6:1
+   TYPE Readex Pro 700 headings (Arabic + Latin), IBM Plex Sans Arabic body, IBM Plex Mono for evidence data */
 :root{color-scheme:light dark;
---ol:#252B2A;--bk:#1a1f1e;--pp:#E9E8DF;--gr:#777F7B;--cu:#4f6a60;--sg:#A8B9AC;--dr:#3f5a50;
---bg:light-dark(#E9E8DF,#1c2120);--ink:light-dark(#252B2A,#E9E8DF);--mut:light-dark(#4e5552,#aab3ae);
---card:light-dark(#f4f3ee,#262d2c);--card2:light-dark(#d6ddd5,#333b3a);--line:light-dark(#c5c9bf,#3e4745);
---cut:light-dark(#3f5a50,#A8B9AC);--hero:#252B2A}
+--ol:#202020;--bk:#161616;--pp:#F4F0E8;--gr:#77736C;--cu:#A63D35;--sg:#D9CEBC;--dr:#A63D35;
+--bg:light-dark(#F4F0E8,#1b1b1b);--ink:light-dark(#202020,#F4F0E8);--mut:light-dark(#5c5953,#b3ada3);
+--card:light-dark(#fbf9f4,#262524);--card2:light-dark(#e6dccb,#33312f);--line:light-dark(#d9cebc,#403d3a);
+--cut:light-dark(#A63D35,#e58a80);--hero:#202020}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 html[lang=ar] .e,html[lang=en] .a{display:none!important}
-h1,h2,h3{line-height:1.12;margin:0 0 .45em;font-weight:700;text-wrap:balance}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.12;margin:0 0 .5em;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+h2{padding-top:14px;border-top:3px solid var(--ink);display:inline-block}
+.dark h2{border-color:#fff}
+h1{line-height:1.08}
+html[lang=ar] h1{line-height:1.32}
+html[lang=ar] h2,html[lang=ar] h3{line-height:1.35}
 h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(25px,3.1vw,36px)}h3{font-size:19px}
 p{margin:0 0 1em;max-width:72ch}
 a{color:var(--cut)}
@@ -36,9 +41,10 @@ button{cursor:pointer}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin-inline:auto}
 .alt{background:var(--card)}
-.dark{background:#3f5a50;color:#f1f0e8}
-.dark .mut{color:#d5dcd6}
-.dark .tag{background:#A8B9AC;color:#252B2A}
+.dark{background:#A63D35;color:#FBF7F0}
+.dark .mut{color:#f6dcd7}
+.dark .tag{background:#F4F0E8;color:#202020}
+.dark h2,.dark h3{color:#fff}
 .mut{color:var(--mut)}
 .lead{font-size:clamp(17px,1.6vw,19px)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(18px,3vw,40px);align-items:start}
@@ -50,39 +56,39 @@ button{cursor:pointer}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:15px}
-.chip[aria-pressed=true]{background:var(--sg);color:#252B2A;border-color:var(--sg);font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .tag{display:inline-block;font:500 13px/1.4 "IBM Plex Sans Arabic","IBM Plex Mono",sans-serif;padding:2px 8px;border-radius:4px;background:var(--cu);color:#fff;white-space:nowrap}
 /* header */
-header{position:sticky;top:0;z-index:20;background:var(--bk);color:#E9E8DF;border-bottom:1px solid #323a39}
+header{position:sticky;top:0;z-index:20;background:var(--bk);color:#F4F0E8;border-bottom:1px solid #2e2e2e}
 .hd{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:1340px;margin-inline:auto}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px "Readex Pro","IBM Plex Sans Arabic",sans-serif;white-space:nowrap;color:#F4F0E8}
 .brand svg{width:30px;height:30px;flex:none}
 .nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-.nav a{flex:none;color:#c8cec9;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:15px}
-.nav a:hover{background:#323a39;color:#fff}
-#lang{min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid var(--cu);background:transparent;color:#E9E8DF;font-weight:700;flex:none}
+.nav a{flex:none;color:#c9c3b8;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:15px}
+.nav a:hover{background:#2e2e2e;color:#fff}
+#lang{min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid var(--cu);background:transparent;color:#F4F0E8;font-weight:700;flex:none}
 @media(max-width:860px){.nav{display:none}}
 /* hero */
-.hero{background:var(--hero);color:#E9E8DF;padding-block:clamp(30px,4.5vw,60px)}
+.hero{background:var(--hero);color:#F4F0E8;padding-block:clamp(30px,4.5vw,60px)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
-.hero h1{color:#f6f5ef}
-.hero .lead{color:#dcdcd2}
-.verdict{border-inline-start:4px solid var(--cu);padding:10px 16px;background:#2f3736;border-radius:0 8px 8px 0;margin:18px 0}
+.hero h1{color:#fbf8f2}
+.hero .lead{color:#e3ddd1}
+.verdict{border-inline-start:4px solid var(--cu);padding:10px 16px;background:#2b2b2b;border-radius:0 8px 8px 0;margin:18px 0}
 html[dir=ltr] .verdict{border-radius:8px 0 0 8px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:20px}
-.fig{border-top:2px solid #A8B9AC;padding-top:8px}
-.fig b{display:block;font:500 clamp(24px,2.6vw,32px)/1.1 "IBM Plex Mono",monospace;color:#f6f5ef}
-.fig span{font-size:14px;color:#c8cec9}
-.lab{background:#2b3332;border:1px solid #46504e;border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center}
+.fig{border-top:2px solid #D9CEBC;padding-top:8px}
+.fig b{display:block;font:500 clamp(24px,2.6vw,32px)/1.1 "IBM Plex Mono",monospace;color:#fbf8f2}
+.fig span{font-size:14px;color:#c9c3b8}
+.lab{background:#282828;border:1px solid #3d3b38;border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center}
 @media(max-width:480px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:150px;margin-inline:auto}}
 .cats{display:grid;gap:7px}
 .cat{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:14px}
-.cat .tr{height:12px;background:#3a4341;border-radius:3px;overflow:hidden}
-.cat i{display:block;height:100%;background:#A8B9AC;width:0;transition:width .9s ease}
-.cat em{font:500 13px "IBM Plex Mono",monospace;font-style:normal;text-align:end;color:#f6f5ef}
+.cat .tr{height:12px;background:#3a3835;border-radius:3px;overflow:hidden}
+.cat i{display:block;height:100%;background:#D9CEBC;width:0;transition:width .9s ease}
+.cat em{font:500 13px "IBM Plex Mono",monospace;font-style:normal;text-align:end;color:#fbf8f2}
 .labbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;grid-column:1/-1}
-#scanst{font:500 13px "IBM Plex Mono",monospace;color:#c8cec9}
+#scanst{font:500 13px "IBM Plex Mono",monospace;color:#c9c3b8}
 /* people */
 .person{display:grid;gap:4px}
 .person h3{margin:0}
@@ -91,8 +97,8 @@ html[dir=ltr] .verdict{border-radius:8px 0 0 8px}
 .steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
 .step{flex:1 0 120px;scroll-snap-align:start;min-height:64px;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:14.5px;line-height:1.35}
 .step b{display:block;font:500 13px "IBM Plex Mono",monospace;color:var(--cut)}
-.step[aria-selected=true]{background:var(--sg);color:#252B2A;border-color:var(--sg);font-weight:700}
-.step[aria-selected=true] b{color:#252B2A}
+.step[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.step[aria-selected=true] b{color:#e58a80}
 .sdet{margin-top:14px;min-height:130px}
 .acq{display:grid;gap:10px;margin-top:14px}
 .acq .row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
@@ -118,7 +124,7 @@ html[dir=ltr] .verdict{border-radius:8px 0 0 8px}
 .ev{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .ev time{direction:ltr;text-align:start;font:500 13.5px "IBM Plex Sans Arabic","IBM Plex Mono",sans-serif;color:var(--cut)}
 .ev .btn{min-height:40px;padding:4px 12px;font-size:14px}
-@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr) auto}.ev time{grid-column:1/-1}}
+@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr)}.ev .btn{justify-self:start}}
 .empty{padding:16px;color:var(--mut)}
 /* allegations */
 .alg{display:grid;gap:14px}
@@ -126,25 +132,25 @@ html[dir=ltr] .verdict{border-radius:8px 0 0 8px}
 @media(max-width:760px){.al{grid-template-columns:minmax(0,1fr)}}
 .al h3{font-size:18px}
 .vd{display:inline-block;font-weight:700;font-size:14px;padding:3px 10px;border-radius:5px;margin-bottom:8px}
-.v-sup{background:#A8B9AC;color:#252B2A}
-.v-con{background:#252B2A;color:#E9E8DF;outline:1px solid #777F7B}
-.v-part{background:transparent;color:var(--ink);border:1.5px solid #68847A}
+.v-sup{background:#D9CEBC;color:#202020}
+.v-con{background:#A63D35;color:#fff}
+.v-part{background:transparent;color:var(--ink);border:1.5px dashed #77736C}
 .v-no{background:transparent;border:1.5px solid var(--gr);color:var(--ink)}
 .wl{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .wl label{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.45;cursor:pointer;min-height:32px}
-.wl input{width:20px;height:20px;accent-color:#4f6a60;flex:none;margin-top:2px}
+.wl input{width:20px;height:20px;accent-color:#A63D35;flex:none;margin-top:2px}
 .meter{height:12px;background:var(--card2);border-radius:6px;overflow:hidden;margin:10px 0 4px}
-.meter i{display:block;height:100%;background:#68847A;transition:width .35s}
+.meter i{display:block;height:100%;background:var(--ink);transition:width .35s}
 .mlab{font-size:14px;color:var(--mut)}
 /* chat */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.phone{background:var(--bk);border-radius:28px;padding:14px 10px;max-width:440px;margin-inline:auto;border:2px solid #46504e}
-.scr{background:#f4f3ee;border-radius:18px;height:520px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;color:#252B2A}
-.chd{font-weight:700;font-size:14px;color:#E9E8DF;text-align:center;padding:2px 0 10px}
+.phone{background:var(--bk);border-radius:28px;padding:14px 10px;max-width:440px;margin-inline:auto;border:2px solid #3d3b38}
+.scr{background:#fbf9f4;border-radius:18px;height:520px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;color:#202020}
+.chd{font-weight:700;font-size:14px;color:#F4F0E8;text-align:center;padding:2px 0 10px}
 .msg{max-width:82%;padding:8px 11px;border-radius:12px;font-size:14.5px;line-height:1.45;direction:ltr;text-align:left}
-.msg small{display:block;font:12.5px "IBM Plex Mono",monospace;color:#4e5552;margin-bottom:2px}
+.msg small{display:block;font:12.5px "IBM Plex Mono",monospace;color:#5c5953;margin-bottom:2px}
 .msg.l{align-self:flex-start;background:#fff}
-.msg.r{align-self:flex-end;background:#cfdcd3}
+.msg.r{align-self:flex-end;background:#eadfcd}
 .msg.flag{outline:2px solid var(--cu)}
 .msg img{border-radius:8px;margin-top:6px;max-height:140px}
 .msg.hid{display:none}
@@ -179,17 +185,17 @@ input[type=range]{accent-color:var(--cu);min-height:30px}
 .qq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 .opts{display:grid;gap:8px;margin-top:8px}
 .opts button{text-align:start;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px}
-.opts button.ok{background:#A8B9AC;color:#252B2A;border-color:#68847A;font-weight:700}
-.opts button.bad{background:#252B2A;color:#E9E8DF;text-decoration:line-through}
+.opts button.ok{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.opts button.bad{background:#A63D35;color:#fff;text-decoration:line-through}
 .fb{margin-top:8px;font-size:15px}
 #score{font:500 18px "IBM Plex Mono",monospace}
 /* lightbox */
 dialog{border:0;padding:0;background:transparent;max-width:min(1100px,96vw);width:100%}
 dialog::backdrop{background:rgba(10,12,10,.85)}
-.lb{background:var(--bk);color:#E9E8DF;border-radius:12px;overflow:hidden}
+.lb{background:var(--bk);color:#F4F0E8;border-radius:12px;overflow:hidden}
 .lb img{width:100%;max-height:78vh;object-fit:contain;background:#fff}
 .lbb{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px}
-.lbb .btn{background:transparent;color:#E9E8DF;border-color:#46504e}
+.lbb .btn{background:transparent;color:#F4F0E8;border-color:#3d3b38}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gal button{flex:0 0 min(260px,70vw);scroll-snap-align:start;border:1px solid var(--line);border-radius:8px;padding:0;background:var(--bg);overflow:hidden;text-align:start}
 .gal img{height:150px;width:100%;object-fit:cover;object-position:top}
@@ -200,7 +206,7 @@ dialog::backdrop{background:rgba(10,12,10,.85)}
 </head>
 <body>
 <header><div class="hd">
-<div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#3a4644"/><rect x="20" y="10" width="24" height="44" rx="5" fill="none" stroke="#A8B9AC" stroke-width="4"/><circle cx="40" cy="42" r="10" fill="#4f6a60"/></svg><span class="a">ملف قضية تيرك</span><span class="e">Turk case file</span></div>
+<div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true" style="color:#F4F0E8"><rect x="15" y="5" width="34" height="54" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><rect x="27" y="10" width="10" height="3" rx="1.5" fill="currentColor"/><clipPath id="sc"><rect x="19" y="16" width="26" height="39" rx="3"/></clipPath><g clip-path="url(#sc)"><path d="M33.30 39.12A2.6 3.6 0 1 0 31.11 39.38 M36.60 41.14A6 8 0 1 0 27.09 40.59 M34.46 48.07A9.5 12.5 0 1 0 23.07 40.28 M44.22 41.81A13 17 0 0 0 19.78 30.19" fill="none" stroke="#A63D35" stroke-width="2.6" stroke-linecap="round"/></g></svg><span class="a">ملف قضية تيرك</span><span class="e">Turk case file</span></div>
 <nav class="nav" aria-label="sections">
 <a href="#case"><span class="a">القضية</span><span class="e">Case</span></a>
 <a href="#method"><span class="a">المنهجية</span><span class="e">Method</span></a>
@@ -218,10 +224,10 @@ dialog::backdrop{background:rgba(10,12,10,.85)}
 
 <section class="hero band"><div class="in hgrid">
 <div>
-<span class="tag">FC495 · Samsung Galaxy S7 · SM-G930V</span> <span class="tag" style="background:#A8B9AC;color:#252B2A"><span class="a">مشروع جامعي · دراسة حالة أكاديمية</span><span class="e">University course project · academic case study</span></span>
+<span class="tag">FC495 · Samsung Galaxy S7 · SM-G930V</span> <span class="tag" style="background:#D9CEBC;color:#202020"><span class="a">مشروع جامعي · دراسة حالة أكاديمية</span><span class="e">University course project · academic case study</span></span>
 <h1 style="margin-top:14px"><span class="a">قضية جيم تيرك: الفحص الجنائي لهاتف Galaxy S7</span><span class="e">The Jim Turk case: forensic examination of a Galaxy S7</span></h1>
 <p class="lead"><span class="a">تم فحص هاتف المشتبه به وبياناته السحابية باستخدام Magnet AXIOM للتحقق من بلاغ Crime Stoppers حول نشاط غير مشروع مرتبط بـ«البطاريق»، ومقارنة أقواله في المقابلة بما عُثر عليه.</span><span class="e">The suspect's phone and cloud data were examined with Magnet AXIOM to test a Crime Stoppers tip about illegal activity involving "penguins", and to compare his interview statements with what was found.</span></p>
-<p class="note" style="background:#2f3736;color:#E9E8DF;margin:0 0 14px"><span class="a">هذا المشروع أُعدّ ضمن مقرر التحقيق الجنائي للأجهزة المحمولة (FC495) في الجامعة، على قضية تدريبية. كلمة «البطريق» في القضية كلمة مشفّرة يستخدمها أطرافها للإشارة إلى مادة غير مشروعة، فالقضية ليست عن بطاريق حقيقية.</span><span class="e">This project was prepared for a university Mobile Forensics course (FC495) using a training case. In the case, "penguin" is a code word the people involved use for illegal material, so the case is not about real penguins.</span></p>
+<p class="note" style="background:#2b2b2b;color:#F4F0E8;margin:0 0 14px"><span class="a">هذا المشروع أُعدّ ضمن مقرر التحقيق الجنائي للأجهزة المحمولة (FC495) في الجامعة، على قضية تدريبية. كلمة «البطريق» في القضية كلمة مشفّرة يستخدمها أطرافها للإشارة إلى مادة غير مشروعة، فالقضية ليست عن بطاريق حقيقية.</span><span class="e">This project was prepared for a university Mobile Forensics course (FC495) using a training case. In the case, "penguin" is a code word the people involved use for illegal material, so the case is not about real penguins.</span></p>
 <div class="verdict"><b class="a">النتيجة:</b><b class="e">Finding:</b> <span class="a">الأدلة تناقض ثلاثة من أقوال تيرك الأربعة، وتدعم ادعاء التواصل عبر الإنترنت والتقاط الصور، بينما لم يثبت ترتيب تسليم فعلي مع ستيف دالاس.</span><span class="e">The evidence contradicts three of Turk's four statements and supports the online-contact and photo allegations; an actual delivery arranged with Steve Dallas was not established.</span></div>
 <div class="figs">
 <div class="fig"><b>11,094</b><span class="a">صورة مستخرجة</span><span class="e">pictures recovered</span></div>
@@ -232,24 +238,24 @@ dialog::backdrop{background:rgba(10,12,10,.85)}
 </div>
 <div class="lab" aria-label="AXIOM processing">
 <svg viewBox="0 0 160 260" role="img" aria-label="Phone sealed in an evidence bag">
-<defs><linearGradient id="bag" x1="0" x2="1"><stop offset="0" stop-color="#A8B9AC" stop-opacity=".22"/><stop offset="1" stop-color="#A8B9AC" stop-opacity=".08"/></linearGradient></defs>
-<rect x="8" y="14" width="144" height="236" rx="6" fill="url(#bag)" stroke="#68847A" stroke-width="2"/>
-<rect x="8" y="14" width="144" height="20" fill="#4f6a60" opacity=".9"/>
+<defs><linearGradient id="bag" x1="0" x2="1"><stop offset="0" stop-color="#D9CEBC" stop-opacity=".22"/><stop offset="1" stop-color="#D9CEBC" stop-opacity=".08"/></linearGradient></defs>
+<rect x="8" y="14" width="144" height="236" rx="6" fill="url(#bag)" stroke="#A63D35" stroke-width="2"/>
+<rect x="8" y="14" width="144" height="20" fill="#A63D35" opacity=".9"/>
 <text x="80" y="29" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#fff">EVIDENCE · ITEM 1</text>
 <ellipse cx="84" cy="236" rx="46" ry="6" fill="#000" opacity=".25"/>
-<rect x="40" y="52" width="80" height="168" rx="14" fill="#1a1f1e"/>
-<rect x="44" y="56" width="72" height="160" rx="11" fill="#323a39"/>
-<rect x="48" y="70" width="64" height="122" rx="3" fill="#3a4644"/>
-<path d="M48 70h64v40L48 150z" fill="#56635f" opacity=".6"/>
-<rect x="70" y="62" width="20" height="3" rx="1.5" fill="#5d6965"/>
-<rect x="68" y="200" width="24" height="8" rx="4" fill="#46504e"/>
-<g id="scanl"><rect x="48" y="70" width="64" height="3" fill="#4f6a60"/></g>
-<rect x="96" y="196" width="48" height="40" rx="3" fill="#A8B9AC" transform="rotate(-8 120 216)"/>
-<text x="120" y="214" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="#1a1f1e" transform="rotate(-8 120 216)">SM-G930V</text>
-<text x="120" y="226" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="#3f5a50" transform="rotate(-8 120 216)">QUICK IMAGE</text>
+<rect x="40" y="52" width="80" height="168" rx="14" fill="#161616"/>
+<rect x="44" y="56" width="72" height="160" rx="11" fill="#2e2e2e"/>
+<rect x="48" y="70" width="64" height="122" rx="3" fill="#34322f"/>
+<path d="M48 70h64v40L48 150z" fill="#4a4743" opacity=".6"/>
+<rect x="70" y="62" width="20" height="3" rx="1.5" fill="#57534d"/>
+<rect x="68" y="200" width="24" height="8" rx="4" fill="#3d3b38"/>
+<g id="scanl"><rect x="48" y="70" width="64" height="3" fill="#A63D35"/></g>
+<rect x="96" y="196" width="48" height="40" rx="3" fill="#D9CEBC" transform="rotate(-8 120 216)"/>
+<text x="120" y="214" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="#161616" transform="rotate(-8 120 216)">SM-G930V</text>
+<text x="120" y="226" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="#A63D35" transform="rotate(-8 120 216)">QUICK IMAGE</text>
 </svg>
 <div>
-<div class="mono" style="font-size:13px;color:#c8cec9;margin-bottom:8px"><span class="a">تصنيفات AXIOM من صورة الجهاز</span><span class="e">AXIOM categories from the device image</span></div>
+<div class="mono" style="font-size:13px;color:#c9c3b8;margin-bottom:8px"><span class="a">تصنيفات AXIOM من صورة الجهاز</span><span class="e">AXIOM categories from the device image</span></div>
 <div class="cats" id="cats"></div>
 </div>
 <div class="labbar"><button class="btn pri" id="scan" type="button"><span class="a">أعد تشغيل المعالجة</span><span class="e">Re-run processing</span></button><span id="scanst">100%</span></div>
