@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jim Turk case file</title>
+<meta name="claude:search" content="A bilingual Arabic and English interactive website for a mobile forensics case report: the examination of a Samsung Galaxy S7 with Magnet AXIOM. Visitors search and filter a timeline of evidence, weigh the evidence behind each allegation, replay recovered chats, test a claim against photo metadata, compare acquisition types and take a quiz. Styled like an evidence locker: olive green, paper beige, black and copper evidence tags.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23343D32'/%3E%3Crect x='20' y='10' width='24' height='44' rx='5' fill='none' stroke='%23D8D0BD' stroke-width='4'/%3E%3Ccircle cx='40' cy='42' r='10' fill='%23A67C52'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* IDEA an evidence locker: olive case folders, paper-beige forms, copper evidence tags
+   COLOUR (Daniah's palette) olive #343D32, black #171A17, paper #D8D0BD, grey #77786F, copper #A67C52
+   contrast: paper on olive 7.6:1, black on paper 12:1, black on copper 5:1, copper text on paper uses #6f4c2b (5.3:1) */
+:root{color-scheme:light dark;
+--ol:#343D32;--bk:#171A17;--pp:#D8D0BD;--gr:#77786F;--cu:#A67C52;
+--bg:light-dark(#D8D0BD,#171A17);--ink:light-dark(#171A17,#E4DDCC);--mut:light-dark(#4b4c45,#a9aa9f);
+--card:light-dark(#e6e0d2,#22271f);--card2:light-dark(#cfc6b0,#2b3128);--line:light-dark(#b9b09a,#3a4136);
+--cut:light-dark(#6f4c2b,#c99a6c);--hero:#343D32}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] .e,html[lang=en] .a{display:none!important}
+h1,h2,h3{line-height:1.12;margin:0 0 .45em;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(25px,3.1vw,36px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:72ch}
+a{color:var(--cut)}
+.mono,code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+code{overflow-wrap:anywhere}
+img{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.alt{background:var(--card)}
+.dark{background:var(--ol);color:#ECE6D8}
+.dark .mut{color:#c6c1b2}
+.mut{color:var(--mut)}
+.lead{font-size:clamp(17px,1.6vw,19px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(18px,3vw,40px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.alt .card{background:var(--bg)}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.btn.pri{background:var(--cu);color:#171A17;border-color:var(--cu);font-weight:700}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.chip[aria-pressed=true]{background:var(--ol);color:#ECE6D8;border-color:var(--ol)}
+.tag{display:inline-block;font:500 13px/1.4 "IBM Plex Sans Arabic","IBM Plex Mono",sans-serif;padding:2px 8px;border-radius:4px;background:var(--cu);color:#171A17;white-space:nowrap}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bk);color:#E4DDCC;border-bottom:1px solid #2c3229}
+.hd{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:1340px;margin-inline:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav a{flex:none;color:#cfc8b6;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:15px}
+.nav a:hover{background:#2a2f27;color:#fff}
+#lang{min-height:40px;padding:4px 14px;border-radius:99px;border:1px solid var(--cu);background:transparent;color:#E4DDCC;font-weight:700;flex:none}
+@media(max-width:860px){.nav{display:none}}
+/* hero */
+.hero{background:var(--hero);color:#ECE6D8;padding-block:clamp(30px,4.5vw,60px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{color:#F2EDE0}
+.hero .lead{color:#ddd7c7}
+.verdict{border-inline-start:4px solid var(--cu);padding:10px 16px;background:#2b3229;border-radius:0 8px 8px 0;margin:18px 0}
+html[dir=ltr] .verdict{border-radius:8px 0 0 8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:20px}
+.fig{border-top:2px solid var(--cu);padding-top:8px}
+.fig b{display:block;font:500 clamp(24px,2.6vw,32px)/1.1 "IBM Plex Mono",monospace;color:#F2EDE0}
+.fig span{font-size:14px;color:#cfc8b6}
+.lab{background:#262c24;border:1px solid #4a5346;border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:480px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{max-width:150px;margin-inline:auto}}
+.cats{display:grid;gap:7px}
+.cat{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:14px}
+.cat .tr{height:12px;background:#3a4237;border-radius:3px;overflow:hidden}
+.cat i{display:block;height:100%;background:var(--cu);width:0;transition:width .9s ease}
+.cat em{font:500 13px "IBM Plex Mono",monospace;font-style:normal;text-align:end;color:#F2EDE0}
+.labbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;grid-column:1/-1}
+#scanst{font:500 13px "IBM Plex Mono",monospace;color:#cfc8b6}
+/* people */
+.person{display:grid;gap:4px}
+.person h3{margin:0}
+.role{font-size:14px;color:var(--cut);font-weight:700}
+/* process */
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.step{flex:1 0 120px;scroll-snap-align:start;min-height:64px;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:14.5px;line-height:1.35}
+.step b{display:block;font:500 13px "IBM Plex Mono",monospace;color:var(--cut)}
+.step[aria-selected=true]{background:var(--ol);color:#ECE6D8;border-color:var(--ol)}
+.step[aria-selected=true] b{color:var(--cu)}
+.sdet{margin-top:14px;min-height:130px}
+.acq{display:grid;gap:10px;margin-top:14px}
+.acq .row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.acq .tr{height:16px;background:var(--card2);border-radius:4px;overflow:hidden}
+.acq i{display:block;height:100%;background:var(--ol);transition:width .5s}
+:root[data-theme=dark] .acq i{background:var(--cu)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .acq i{background:var(--cu)}}
+.src{display:grid;gap:10px}
+.src div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+/* explorer */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+#q{min-height:46px;font-size:16px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);flex:1 1 260px}
+.alt #q{background:var(--bg)}
+.hits{font:500 14px "IBM Plex Mono",monospace;color:var(--cut)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:12px 0 4px}
+.mo{height:54px;background:var(--card2);border-radius:4px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.mo i{display:block;width:70%;background:var(--ol);border-radius:3px 3px 0 0}
+:root[data-theme=dark] .mo i{background:var(--cu)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mo i{background:var(--cu)}}
+.mol{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font:12.5px/1.2 "IBM Plex Mono",monospace;color:var(--mut);text-align:center}
+.evl{display:grid;gap:8px;margin-top:16px}
+.ev{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.ev time{direction:ltr;text-align:start;font:500 13.5px "IBM Plex Sans Arabic","IBM Plex Mono",sans-serif;color:var(--cut)}
+.ev .btn{min-height:40px;padding:4px 12px;font-size:14px}
+@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr) auto}.ev time{grid-column:1/-1}}
+.empty{padding:16px;color:var(--mut)}
+/* allegations */
+.alg{display:grid;gap:14px}
+.al{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.al{grid-template-columns:minmax(0,1fr)}}
+.al h3{font-size:18px}
+.vd{display:inline-block;font-weight:700;font-size:14px;padding:3px 10px;border-radius:5px;margin-bottom:8px}
+.v-sup{background:var(--ol);color:#ECE6D8}
+.v-con{background:var(--bk);color:#ECE6D8;outline:1px solid var(--gr)}
+.v-part{background:var(--cu);color:#171A17}
+.v-no{background:transparent;border:1.5px solid var(--gr);color:var(--ink)}
+.wl{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.wl label{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.45;cursor:pointer;min-height:32px}
+.wl input{width:20px;height:20px;accent-color:var(--ol);flex:none;margin-top:2px}
+.meter{height:12px;background:var(--card2);border-radius:6px;overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;background:var(--cu);transition:width .35s}
+.mlab{font-size:14px;color:var(--mut)}
+/* chat */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.phone{background:var(--bk);border-radius:28px;padding:14px 10px;max-width:440px;margin-inline:auto;border:2px solid #3a4136}
+.scr{background:#e9e4d7;border-radius:18px;height:520px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;color:#171A17}
+.chd{font-weight:700;font-size:14px;color:#E4DDCC;text-align:center;padding:2px 0 10px}
+.msg{max-width:82%;padding:8px 11px;border-radius:12px;font-size:14.5px;line-height:1.45;direction:ltr;text-align:left}
+.msg small{display:block;font:12.5px "IBM Plex Mono",monospace;color:#5a5b53;margin-bottom:2px}
+.msg.l{align-self:flex-start;background:#fff}
+.msg.r{align-self:flex-end;background:#c9d1bf}
+.msg.flag{outline:2px solid var(--cu)}
+.msg img{border-radius:8px;margin-top:6px;max-height:140px}
+.msg.hid{display:none}
+.cctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:12px}
+.cctl label{display:flex;gap:8px;align-items:center;font-size:14px}
+input[type=range]{accent-color:var(--cu);min-height:30px}
+.note{border-inline-start:3px solid var(--cu);padding:8px 14px;background:var(--card);margin:10px 0;border-radius:0 6px 6px 0}
+/* exif */
+.exif{width:100%;border-collapse:collapse;font-size:14.5px}
+.exif td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.exif td:first-child{color:var(--mut);width:40%}
+.exif td:last-child{font-family:"IBM Plex Mono",monospace;direction:ltr;text-align:start;overflow-wrap:anywhere}
+.ind{display:grid;gap:8px}
+.ind button{text-align:start;min-height:48px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;font-size:15px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.ind button[data-done] {background:var(--card2)}
+.ind button span.r{font-weight:700;color:var(--cut);font-size:14px}
+.scale{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:14px 0}
+.scale .tr{height:14px;border-radius:7px;background:var(--card2);position:relative}
+.scale .tr i{position:absolute;top:-4px;width:22px;height:22px;border-radius:50%;background:var(--cu);border:3px solid var(--bk);inset-inline-start:calc(50% - 11px);transition:inset-inline-start .4s}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.thumbs button{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:none;aspect-ratio:4/3}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+/* leads */
+.lead-c h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+/* corrections */
+.fx{display:grid;gap:10px;counter-reset:f;padding:0;list-style:none}
+.fx li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+.fx li::before{counter-increment:f;content:counter(f);font:500 15px "IBM Plex Mono",monospace;color:var(--cut)}
+.fx b{display:block}
+/* quiz */
+.qz{display:grid;gap:14px}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts button{text-align:start;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px}
+.opts button.ok{background:var(--ol);color:#ECE6D8;border-color:var(--ol)}
+.opts button.bad{background:var(--bk);color:#ECE6D8;text-decoration:line-through}
+.fb{margin-top:8px;font-size:15px}
+#score{font:500 18px "IBM Plex Mono",monospace}
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,96vw);width:100%}
+dialog::backdrop{background:rgba(10,12,10,.85)}
+.lb{background:var(--bk);color:#E4DDCC;border-radius:12px;overflow:hidden}
+.lb img{width:100%;max-height:78vh;object-fit:contain;background:#fff}
+.lbb{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px}
+.lbb .btn{background:transparent;color:#E4DDCC;border-color:#4a5346}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal button{flex:0 0 min(260px,70vw);scroll-snap-align:start;border:1px solid var(--line);border-radius:8px;padding:0;background:var(--bg);overflow:hidden;text-align:start}
+.gal img{height:150px;width:100%;object-fit:cover;object-position:top}
+.gal span{display:block;padding:8px 10px;font-size:14px}
+.galn{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+<div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#343D32"/><rect x="20" y="10" width="24" height="44" rx="5" fill="none" stroke="#D8D0BD" stroke-width="4"/><circle cx="40" cy="42" r="10" fill="#A67C52"/></svg><span class="a">ملف قضية تيرك</span><span class="e">Turk case file</span></div>
+<nav class="nav" aria-label="sections">
+<a href="#case"><span class="a">القضية</span><span class="e">Case</span></a>
+<a href="#method"><span class="a">المنهجية</span><span class="e">Method</span></a>
+<a href="#evidence"><span class="a">الأدلة</span><span class="e">Evidence</span></a>
+<a href="#claims"><span class="a">الادعاءات</span><span class="e">Allegations</span></a>
+<a href="#chats"><span class="a">المحادثات</span><span class="e">Chats</span></a>
+<a href="#photos"><span class="a">الصور</span><span class="e">Photos</span></a>
+<a href="#leads"><span class="a">نتائج إضافية</span><span class="e">Leads</span></a>
+<a href="#conclusion"><span class="a">الخلاصة</span><span class="e">Conclusion</span></a>
+<a href="#fixes"><span class="a">التصحيحات</span><span class="e">Corrections</span></a>
+<a href="#quiz"><span class="a">اختبار</span><span class="e">Quiz</span></a>
+</nav>
+<button id="lang" type="button" aria-label="Switch language">EN</button>
+</div></header>
+
+<section class="hero band"><div class="in hgrid">
+<div>
+<span class="tag">FC495 · Samsung Galaxy S7 · SM-G930V</span>
+<h1 style="margin-top:14px"><span class="a">قضية جيم تيرك: الفحص الجنائي لهاتف Galaxy S7</span><span class="e">The Jim Turk case: forensic examination of a Galaxy S7</span></h1>
+<p class="lead"><span class="a">تم فحص هاتف المشتبه به وبياناته السحابية باستخدام Magnet AXIOM للتحقق من بلاغ Crime Stoppers حول نشاط غير مشروع مرتبط بـ«البطاريق»، ومقارنة أقواله في المقابلة بما عُثر عليه.</span><span class="e">The suspect's phone and cloud data were examined with Magnet AXIOM to test a Crime Stoppers tip about illegal activity involving "penguins", and to compare his interview statements with what was found.</span></p>
+<div class="verdict"><b class="a">النتيجة:</b><b class="e">Finding:</b> <span class="a">الأدلة تناقض ثلاثة من أقوال تيرك الأربعة، وتدعم ادعاء التواصل عبر الإنترنت والتقاط الصور، بينما لم يثبت ترتيب تسليم فعلي مع ستيف دالاس.</span><span class="e">The evidence contradicts three of Turk's four statements and supports the online-contact and photo allegations; an actual delivery arranged with Steve Dallas was not established.</span></div>
+<div class="figs">
+<div class="fig"><b>11,094</b><span class="a">صورة مستخرجة</span><span class="e">pictures recovered</span></div>
+<div class="fig"><b>3,658</b><span class="a">عملية بحث في Google</span><span class="e">Google searches</span></div>
+<div class="fig"><b>35</b><span class="a">رسالة Messenger</span><span class="e">Messenger messages</span></div>
+<div class="fig"><b>31</b><span class="a">رسالة Kik</span><span class="e">Kik messages</span></div>
+</div>
+</div>
+<div class="lab" aria-label="AXIOM processing">
+<svg viewBox="0 0 160 260" role="img" aria-label="Phone sealed in an evidence bag">
+<defs><linearGradient id="bag" x1="0" x2="1"><stop offset="0" stop-color="#e9e3d3" stop-opacity=".22"/><stop offset="1" stop-color="#e9e3d3" stop-opacity=".08"/></linearGradient></defs>
+<rect x="8" y="14" width="144" height="236" rx="6" fill="url(#bag)" stroke="#8d917f" stroke-width="2"/>
+<rect x="8" y="14" width="144" height="20" fill="#A67C52" opacity=".9"/>
+<text x="80" y="29" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#171A17">EVIDENCE · ITEM 1</text>
+<ellipse cx="84" cy="236" rx="46" ry="6" fill="#000" opacity=".25"/>
+<rect x="40" y="52" width="80" height="168" rx="14" fill="#171A17"/>
+<rect x="44" y="56" width="72" height="160" rx="11" fill="#2a3127"/>
+<rect x="48" y="70" width="64" height="122" rx="3" fill="#343D32"/>
+<path d="M48 70h64v40L48 150z" fill="#4a5446" opacity=".6"/>
+<rect x="70" y="62" width="20" height="3" rx="1.5" fill="#55594f"/>
+<rect x="68" y="200" width="24" height="8" rx="4" fill="#3a4136"/>
+<g id="scanl"><rect x="48" y="70" width="64" height="3" fill="#A67C52"/></g>
+<rect x="96" y="196" width="48" height="40" rx="3" fill="#D8D0BD" transform="rotate(-8 120 216)"/>
+<text x="120" y="214" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="#171A17" transform="rotate(-8 120 216)">SM-G930V</text>
+<text x="120" y="226" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="#6f4c2b" transform="rotate(-8 120 216)">QUICK IMAGE</text>
+</svg>
+<div>
+<div class="mono" style="font-size:13px;color:#cfc8b6;margin-bottom:8px"><span class="a">تصنيفات AXIOM من صورة الجهاز</span><span class="e">AXIOM categories from the device image</span></div>
+<div class="cats" id="cats"></div>
+</div>
+<div class="labbar"><button class="btn pri" id="scan" type="button"><span class="a">أعد تشغيل المعالجة</span><span class="e">Re-run processing</span></button><span id="scanst">100%</span></div>
+</div>
+</div></section>
+
+<section class="band" id="case"><div class="in">
+<h2><span class="a">البلاغ وأطراف القضية</span><span class="e">The tip and the people involved</span></h2>
+<div class="grid2">
+<div>
+<p><span class="a">ورد إلى Crime Stoppers بلاغ يتهم جيم تيرك بمناقشة «البطاريق» عبر الإنترنت، وإنتاج صور لها خلال رحلة إلى واشنطن العاصمة وألكسندريا بولاية فرجينيا، والتخطيط لتسليم بطريق مع شخص يُدعى ستيف دالاس. أنكر تيرك التهم، وذكر أنه تلقى صورة أو صورتين بعد محادثة مع فتاة تُدعى أليكساندرا على تطبيق Kik، ونسبها إلى فيروس.</span><span class="e">Crime Stoppers received a tip accusing Jim Turk of discussing "penguins" online, producing photos of them during a trip to Washington, DC and Alexandria, Virginia, and planning a penguin delivery with a man named Steve Dallas. Turk denied the accusations and said he had received one or two photos after chatting with a girl named Alexandra on Kik, blaming a virus.</span></p>
+<p><span class="a">رفض تيرك تزويد الشرطة برمز القفل، فتم الوصول إلى الهاتف عبر وضع الاسترداد (Recovery) الخاص بسامسونج، ثم تم استخراج البيانات ومعالجتها في Magnet AXIOM.</span><span class="e">Turk refused to give police the passcode, so the phone was accessed through Samsung's recovery mode, and the data was then acquired and processed in Magnet AXIOM.</span></p>
+<p class="note"><span class="a">«البطريق» في هذه القضية التدريبية رمز بديل لمادة غير مشروعة، وتم الإبقاء على المصطلح كما ورد في البلاغ.</span><span class="e">In this training case "penguin" stands in for illegal material; the term is kept as it appears in the tip.</span></p>
+</div>
+<div class="grid3" id="people" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"></div>
+</div>
+</div></section>
+
+<section class="band alt" id="method"><div class="in">
+<h2><span class="a">كيف تم الفحص</span><span class="e">How the examination was done</span></h2>
+<p class="mut"><span class="a">اختر مرحلة لعرض ما تم فيها وما يجب توثيقه.</span><span class="e">Pick a stage to see what was done and what should be documented.</span></p>
+<div class="steps" role="tablist" id="steps"></div>
+<div class="sdet card" id="sdet" role="tabpanel"></div>
+<div class="grid2" style="margin-top:28px">
+<div>
+<h3><span class="a">مصادر الأدلة</span><span class="e">Evidence sources</span></h3>
+<p class="mut"><span class="a">لم تأتِ الأدلة من الهاتف وحده؛ تُظهر مسارات المصادر في AXIOM ثلاثة مصادر:</span><span class="e">The evidence did not come from the handset alone; the source paths in AXIOM show three sources:</span></p>
+<div class="src">
+<div><span class="tag">Quick Image</span><span class="a">صورة منطقية سريعة للجهاز (samsung SM-G930V Quick Image): Kik، الصور، الرسائل النصية، الخرائط.</span><span class="e">A logical quick image of the device (samsung SM-G930V Quick Image): Kik, photos, SMS, maps.</span></div>
+<div><span class="tag">Google</span><span class="a">بيانات Google السحابية (Takeout وGoogle Activity): عمليات البحث، الأوامر الصوتية، سجل Chrome، Gmail، جهات الاتصال.</span><span class="e">Google cloud returns (Takeout and Google Activity): searches, voice commands, Chrome history, Gmail, contacts.</span></div>
+<div><span class="tag">Facebook</span><span class="a">بيانات Facebook السحابية: الملف الشخصي ورسائل Messenger.</span><span class="e">Facebook cloud returns: profile and Messenger messages.</span></div>
+</div>
+</div>
+<div>
+<h3><span class="a">ماذا يغطي كل نوع استخراج؟</span><span class="e">What does each acquisition type cover?</span></h3>
+<div class="chips" id="acqb"></div>
+<div class="acq" id="acq"></div>
+<p class="mut" style="font-size:14px;margin-top:10px" id="acqn"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="evidence"><div class="in">
+<h2><span class="a">مستكشف الأدلة والخط الزمني</span><span class="e">Evidence explorer and timeline</span></h2>
+<p class="mut"><span class="a">ابحث بكلمة مفتاحية كما في AXIOM، أو صفِّ حسب المصدر. اضغط «اللقطة» لعرض لقطة الشاشة الأصلية.</span><span class="e">Search by keyword as in AXIOM, or filter by source. Press "Screenshot" to view the original capture.</span></p>
+<div class="ctrl">
+<input id="q" type="search" autocomplete="off" placeholder="penguin, Alexandria, Washington, FBI, darknet…" aria-label="keyword">
+<span class="hits" id="hits"></span>
+</div>
+<div class="chips" id="kw" style="margin-bottom:10px"></div>
+<div class="chips" id="srcf"></div>
+<div class="months" id="months" aria-hidden="true"></div>
+<div class="mol" id="mol" aria-hidden="true"></div>
+<div class="evl" id="evl"></div>
+<p class="mut" style="font-size:14px;margin-top:10px"><span class="a">الأوقات كما عرضها AXIOM؛ بعض البيانات السحابية بالتوقيت المحلي الشرقي (EDT).</span><span class="e">Times are as AXIOM displayed them; some cloud records are in local Eastern time (EDT).</span></p>
+</div></section>
+
+<section class="band alt" id="claims"><div class="in">
+<h2><span class="a">الادعاءات وأقوال المتهم مقابل الأدلة</span><span class="e">Allegations and the suspect's statements against the evidence</span></h2>
+<p class="mut"><span class="a">لكل ادعاء حكم تحليلي. ألغِ تحديد أي دليل لترى كيف تتغير قوة الإسناد.</span><span class="e">Each item has an analytical verdict. Untick any piece of evidence to see how the strength of support changes.</span></p>
+<div class="alg" id="alg"></div>
+</div></section>
+
+<section class="band" id="chats"><div class="in">
+<h2><span class="a">المحادثات المستردة</span><span class="e">Recovered conversations</span></h2>
+<div class="grid2">
+<div>
+<div class="tabs" id="ctabs"></div>
+<div id="cnote"></div>
+<div class="cctl" style="justify-content:flex-start">
+<button class="btn pri" id="play" type="button"><span class="a">إعادة تشغيل المحادثة</span><span class="e">Replay conversation</span></button>
+<button class="btn" id="stepb" type="button"><span class="a">الرسالة التالية</span><span class="e">Next message</span></button>
+<label><span class="a">السرعة</span><span class="e">Speed</span><input type="range" id="spd" min="1" max="5" value="3"></label>
+</div>
+<p class="mut" style="font-size:14px"><span class="a">الرسائل المؤطرة بالنحاسي هي المقاطع ذات الدلالة الجنائية. النصوص بالإنجليزية كما وردت.</span><span class="e">Messages outlined in copper are the forensically significant ones. Text is verbatim.</span></p>
+</div>
+<div class="phone"><div class="chd" id="chd"></div><div class="scr" id="scr" aria-live="polite"></div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="photos"><div class="in">
+<h2><span class="a">هل وصلت الصور عبر فيروس؟ اختبار البيانات الوصفية</span><span class="e">Did a virus deliver the photos? A metadata test</span></h2>
+<p><span class="a">ادعى تيرك أن أليكساندرا وضعت فيروسًا على هاتفه لأنه رأى صورة أو صورتين. افحص كل مؤشر لترى أي فرضية يدعمها.</span><span class="e">Turk claimed Alexandra put a virus on his phone because he saw one or two photos. Check each indicator to see which hypothesis it supports.</span></p>
+<div class="grid2">
+<div>
+<div class="scale"><span class="a">وصلت عبر برمجية</span><span class="e">Delivered by malware</span><div class="tr"><i id="knob"></i></div><span class="a">التُقطت بالجهاز</span><span class="e">Taken on the device</span></div>
+<div class="ind" id="ind"></div>
+<button class="btn" id="indall" type="button" style="margin-top:10px"><span class="a">افحص الكل</span><span class="e">Check all</span></button>
+</div>
+<div>
+<table class="exif" aria-label="EXIF">
+<tbody>
+<tr><td><span class="a">الملف</span><span class="e">File</span></td><td>DCIM/Camera/20180708_115452.jpg</td></tr>
+<tr><td><span class="a">الشركة المصنعة</span><span class="e">Make</span></td><td>samsung</td></tr>
+<tr><td><span class="a">الطراز</span><span class="e">Model</span></td><td>SM-G930V</td></tr>
+<tr><td><span class="a">البرنامج</span><span class="e">Software</span></td><td>G930VVRU4CRE5</td></tr>
+<tr><td><span class="a">حالة استخراج EXIF</span><span class="e">EXIF extraction</span></td><td>Complete · 4032×3024</td></tr>
+<tr><td><span class="a">المصدر</span><span class="e">Source</span></td><td>samsung SM-G930V Quick Image.zip › adb-data.tar</td></tr>
+</tbody></table>
+<div class="thumbs" style="margin-top:14px" id="thumbs"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="leads"><div class="in">
+<h2><span class="a">نتائج إضافية تستدعي المتابعة</span><span class="e">Further findings that need follow-up</span></h2>
+<p class="mut"><span class="a">هذه مؤشرات وليست إثباتات؛ تحتاج إلى أدلة مساندة قبل البناء عليها.</span><span class="e">These are indicators, not proof; they need corroboration before anything is built on them.</span></p>
+<div class="grid2" id="leadg"></div>
+</div></section>
+
+<section class="band dark" id="conclusion"><div class="in grid2">
+<div>
+<h2><span class="a">الخلاصة</span><span class="e">Conclusion</span></h2>
+<p><span class="a">تم التحقق من البلاغ عبر تحليل هاتف Samsung Galaxy S7 والبيانات السحابية المرتبطة به. أظهرت الأدلة اهتمامًا متكررًا بالبطاريق، وتواصلًا مع ستيف دالاس انتقل من Facebook إلى Skype والبريد الإلكتروني، وصورًا التقطتها كاميرا الجهاز في واشنطن العاصمة بين 6 و8 يوليو 2018، وعمليات بحث متصلة بألكسندريا في 4 يوليو 2018.</span><span class="e">The tip was tested by analysing the Samsung Galaxy S7 and its linked cloud data. The evidence shows a repeated interest in penguins, contact with Steve Dallas that moved from Facebook to Skype and email, photos taken by the device's camera in Washington, DC between 6 and 8 July 2018, and Alexandria-related searches on 4 July 2018.</span></p>
+<p><span class="a">تتعارض هذه النتائج مع أقوال تيرك بأنه لا يهتم بالبطاريق، ولا يعرف ستيف دالاس، وأن الصور وصلت عبر فيروس. في المقابل، لم يُعثر على دليل على تسليم فعلي، لأن محتوى Skype والبريد المتبادل لم يكن ضمن البيانات المستخرجة.</span><span class="e">These results conflict with Turk's statements that he has no interest in penguins, does not know Steve Dallas, and that the photos came from a virus. On the other hand, no evidence of an actual delivery was found, because the Skype content and exchanged emails were not in the acquired data.</span></p>
+<p class="mut"><span class="a">ملاحظة منهجية: رفض الإفصاح عن رمز القفل حق قانوني للمتهم ولا يُعد دليلًا على الإدانة، لذلك تم استبعاده من الاستنتاج.</span><span class="e">Method note: declining to give a passcode is the suspect's legal right and is not evidence of guilt, so it was left out of the conclusion.</span></p>
+</div>
+<div>
+<h3><span class="a">الخطوات الموصى بها</span><span class="e">Recommended next steps</span></h3>
+<div class="src" id="recs"></div>
+</div>
+</div></section>
+
+<section class="band alt" id="fixes"><div class="in">
+<h2><span class="a">ما تم تصحيحه في التقرير</span><span class="e">What was corrected in the report</span></h2>
+<ol class="fx" id="fx"></ol>
+<h3 style="margin-top:30px"><span class="a">معرض اللقطات</span><span class="e">Screenshot gallery</span></h3>
+<div class="galn"><button class="btn" id="gp" type="button" aria-label="previous">‹</button><button class="btn" id="gn" type="button" aria-label="next">›</button></div>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="quiz"><div class="in">
+<h2><span class="a">اختبر فهمك</span><span class="e">Test yourself</span></h2>
+<p><span class="a">النتيجة:</span><span class="e">Score:</span> <span id="score">0 / 5</span></p>
+<div class="qz" id="qz"></div>
+<button class="btn" id="qr" type="button" style="margin-top:14px"><span class="a">إعادة الاختبار</span><span class="e">Retake</span></button>
+</div></section>
+
+<dialog id="dlg"><div class="lb"><img id="dimg" alt=""><div class="lbb"><span id="dcap"></span><button class="btn" id="dclose" type="button"><span class="a">إغلاق</span><span class="e">Close</span></button></div></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+let L='ar';
+try{L=localStorage.getItem('turk-lang')||'ar'}catch(e){}
+const t=o=>o[L]??o.a;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bd=s=>String(s).replace(/[A-Za-z0-9][A-Za-z0-9 .,_@\/:'’×\-–]*[A-Za-z0-9]/g,'<bdi>$&</bdi>');
+const B=(a,e)=>`<span class="a">${bd(a)}</span><span class="e">${e}</span>`;
+document.querySelectorAll('.a').forEach(el=>{if(!el.children.length)el.innerHTML=bd(esc(el.textContent));});
+
+/* hero categories (from AXIOM case overview screenshot) */
+const CATS=[['التواصل','Communication',120],['الشبكات الاجتماعية','Social networking',6],['الوسائط','Media',12845],['البريد والتقويم','Email & calendar',343],['المستندات','Documents',14],['التخزين السحابي','Cloud storage',2],['استخدام التطبيقات','Application usage',5523],['نظام التشغيل','Operating system',13]];
+const mx=Math.sqrt(12845);
+$('#cats').innerHTML=CATS.map(c=>`<div class="cat"><span>${B(c[0],c[1])}</span><span class="tr"><i data-w="${Math.max(3,Math.sqrt(c[2])/mx*100)}"></i></span><em>${c[2].toLocaleString('en')}</em></div>`).join('');
+const fill=()=>document.querySelectorAll('.cat i').forEach(i=>i.style.width=i.dataset.w+'%');
+requestAnimationFrame(fill);
+const scl=$('#scanl');
+$('#scan').addEventListener('click',()=>{
+ document.querySelectorAll('.cat i').forEach(i=>i.style.width='0');
+ let p=0;const st=$('#scanst');
+ const tm=setInterval(()=>{p+=4;st.textContent=Math.min(p,100)+'%';scl.setAttribute('transform',`translate(0 ${(p%100)*1.2})`);
+  if(p>=100){clearInterval(tm);scl.setAttribute('transform','');fill();}},40);
+});
+
+/* people */
+const PEOPLE=[
+{n:'Jim Turk',r:['المشتبه به','Suspect'],d:['حساب Facebook وبريد jimturk420@yahoo.com، ومستخدم Kik باسم jimturk420.','Facebook account and jimturk420@yahoo.com; Kik user jimturk420.'],img:'e002'},
+{n:'Steve Dallas',r:['جهة تواصل','Contact'],d:['تحادث مع تيرك على Messenger في 29 أغسطس 2018، ومسجل في جهات اتصال Google بالبريد steve.dallas1010@gmail.com.','Chatted with Turk on Messenger on 29 August 2018; saved in Google contacts as steve.dallas1010@gmail.com.'],img:'e030'},
+{n:'Alexandra Taylor',r:['حساب على Kik','Kik account'],d:['اسم العرض لحساب alexandra495017 على Kik؛ تواصلت مع تيرك بعد لقاء على Omegle.','Display name of Kik account alexandra495017; contacted Turk after meeting on Omegle.'],img:'e035'},
+{n:'Opus Penguin',r:['جهة اتصال Facebook','Facebook contact'],d:['رسالة واحدة في ديسمبر 2017 يقول فيها تيرك: «It is your dad».','One exchange in December 2017 in which Turk writes "It is your dad".'],img:'e019'}];
+$('#people').innerHTML=PEOPLE.map(p=>`<div class="card person"><span class="role">${B(p.r[0],p.r[1])}</span><h3 style="direction:ltr;text-align:start">${p.n}</h3><p style="font-size:15px;margin:0">${B(p.d[0],p.d[1])}</p><button class="btn" data-img="${p.img}" type="button" style="justify-self:start;margin-top:6px">${B('اللقطة','Screenshot')}</button></div>`).join('');
+
+/* process */
+const STEPS=[
+['الضبط والعزل','Seizure and isolation','تم ضبط الهاتف بعد رفض تيرك إعطاء الرمز. يجب عزل الجهاز عن الشبكة (وضع الطيران أو حقيبة فاراداي) لمنع المسح أو المزامنة عن بُعد، وتوثيق سلسلة الحيازة.','The phone was seized after Turk refused to give the code. The device should be isolated from networks (airplane mode or a Faraday bag) to prevent remote wiping or syncing, and the chain of custody documented.'],
+['الوصول','Access','تم الوصول إلى الهاتف عبر وضع الاسترداد الخاص بسامسونج بدل رمز القفل.','The phone was accessed through Samsung recovery mode instead of the passcode.'],
+['الاستخراج','Acquisition','تم إنشاء صورة منطقية سريعة (Quick Image) للجهاز، وأضيفت إليها البيانات السحابية من Google وFacebook.','A logical quick image of the device was created, and cloud returns from Google and Facebook were added to it.'],
+['التحقق من السلامة','Integrity check','يعرض AXIOM قيم MD5 وSHA1 لكل ملف. لم يوثق التقرير الأصلي قيمة التجزئة لصورة الجهاز كاملة، ويُوصى بإضافتها لإثبات عدم التعديل.','AXIOM shows MD5 and SHA1 values for each file. The original report did not record a hash for the whole device image; adding one is recommended to prove it was not altered.'],
+['المعالجة والبحث','Processing and search','تمت معالجة الصور في AXIOM Process ثم البحث بالكلمات المفتاحية في AXIOM Examine: penguin، Alexandria، Washington، FBI، Steve، Alexandra.','The images were processed in AXIOM Process, then searched by keyword in AXIOM Examine: penguin, Alexandria, Washington, FBI, Steve, Alexandra.'],
+['التحليل','Analysis','تم ربط النتائج بكل ادعاء وبكل قول من أقوال المتهم، وترتيبها زمنيًا.','The results were linked to each allegation and each of the suspect\'s statements, and placed in time order.'],
+['التقرير','Reporting','تم عرض النتائج مع اللقطات ومصدر كل دليل، والتمييز بين ما يثبت وما يشير فقط.','The results were presented with screenshots and the source of each item, separating what proves from what only indicates.']];
+let si=2;
+const rs=()=>{$('#steps').innerHTML=STEPS.map((s,i)=>`<button class="step" role="tab" type="button" aria-selected="${i===si}" data-i="${i}"><b>${i+1}</b>${B(s[0],s[1])}</button>`).join('');
+ const s=STEPS[si];$('#sdet').innerHTML=`<h3>${B(s[0],s[1])}</h3><p style="margin:0">${B(s[2],s[3])}</p>`;};
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('.step');if(b){si=+b.dataset.i;rs();}});
+rs();
+
+const ACQ={logical:[['منطقي (المستخدم)','Logical (used)',[90,55,8,10],'يقرأ ما يتيحه نظام التشغيل عبر ADB والنسخ الاحتياطي: الملفات النشطة وأجزاء من قواعد بيانات التطبيقات. البيانات المحذوفة شبه غائبة.','Reads what the OS exposes through ADB and backups: active files and parts of app databases. Deleted data is almost absent.']],
+fs:[['نظام الملفات','File system',[100,95,35,80],'نسخة كاملة لنظام الملفات تشمل قواعد بيانات التطبيقات وسجلاتها، مع بعض السجلات المحذوفة داخل SQLite.','A full file-system copy including app databases and logs, with some deleted records inside SQLite.']],
+phys:[['مادي','Physical',[100,100,85,100],'نسخة بت ببت للذاكرة؛ أعلى فرصة لاستعادة المحذوف، لكنه أصعب مع التشفير الكامل في الأجهزة الحديثة.','A bit-by-bit copy of storage; the best chance of recovering deleted data, but harder with full encryption on modern devices.']]};
+const AR=[['الملفات النشطة','Active files'],['قواعد بيانات التطبيقات','App databases'],['البيانات المحذوفة','Deleted data'],['ملفات النظام','System files']];
+let ak='logical';
+const ra=()=>{$('#acqb').innerHTML=Object.entries(ACQ).map(([k,v])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===ak}">${B(v[0][0],v[0][1])}</button>`).join('');
+ const v=ACQ[ak][0];$('#acq').innerHTML=AR.map((r,i)=>`<div class="row"><span>${B(r[0],r[1])}</span><span class="tr"><i style="width:${v[2][i]}%"></i></span></div>`).join('');
+ $('#acqn').innerHTML=B(v[3]+' (نسب توضيحية)',v[4]+' (illustrative)');};
+$('#acqb').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){ak=b.dataset.k;ra();}});
+ra();
+
+/* evidence */
+const SRC={search:['بحث Google','Google search'],voice:['أمر صوتي','Voice / Assistant'],web:['سجل التصفح','Browsing'],fb:['Facebook','Facebook'],kik:['Kik','Kik'],photo:['صور الجهاز','Device photos'],mail:['البريد وجهات الاتصال','Mail & contacts'],sms:['SMS','SMS'],map:['الخرائط','Maps'],file:['مستندات','Documents']};
+const EV=[
+{d:'2017-12-04 15:43',s:'fb',k:'penguin opus',a:'رسالة إلى «Opus Penguin» على Messenger: «Hi opus. It is your dad.»',e:'Messenger message to "Opus Penguin": "Hi opus. It is your dad."',img:'e019'},
+{d:'2018-02-05 16:01',s:'voice',k:'body dead',a:'أوامر بحث: «how do I get rid of a dead body» و«if I kill somebody and wanted to suppose of the body».',e:'Searches: "how do I get rid of a dead body" and "if I kill somebody and wanted to suppose of the body".',img:'e049'},
+{d:'2018-03-23 15:08',s:'web',k:'fbi',a:'زيارة مقال على fbi.gov بعنوان «Identifying Warning Behaviors of the Individual Terrorist».',e:'Visited an fbi.gov article, "Identifying Warning Behaviors of the Individual Terrorist".',img:'e046'},
+{d:'2018-04-12 17:38',s:'sms',k:'telegram',a:'رسالة SMS تحتوي رمز تحقق Telegram رغم عدم وجود التطبيق على الجهاز.',e:'SMS with a Telegram verification code although the app is not on the device.',img:'e056'},
+{d:'2018-06-21 13:46',s:'voice',k:'body dead',a:'أمر عبر Google Assistant: «how do I hide a dead body».',e:'Google Assistant query: "how do I hide a dead body".',img:'e050'},
+{d:'2018-06-25 08:35',s:'voice',k:'penguin darknet buy',a:'أمر صوتي: «can I buy a penguin on the darknet».',e:'Voice query: "can I buy a penguin on the darknet".',img:'e017'},
+{d:'2018-06-25 21:38',s:'search',k:'penguin jail',a:'بحث: «will I go to jail for having penguins».',e:'Search: "will I go to jail for having penguins".',img:'e007'},
+{d:'2018-07-04 17:37',s:'web',k:'penguin alexandria',a:'زيارة صفحات «Penguin Services Group, 1432 Duke St, Alexandria, VA» على Superpages وMapQuest وIndeed.',e:'Visited "Penguin Services Group, 1432 Duke St, Alexandria, VA" on Superpages, MapQuest and Indeed.',img:'e006'},
+{d:'2018-07-04 21:37',s:'search',k:'penguin alexandria',a:'بحث: «alexandria penguins».',e:'Search: "alexandria penguins".',img:'e009'},
+{d:'2018-07-04 21:39',s:'search',k:'penguin washington',a:'بحث: «washington dc penguins».',e:'Search: "washington dc penguins".',img:'e042'},
+{d:'2018-07-06 13:16',s:'photo',k:'penguin fbi washington',a:'صورة الكاميرا 20180706_131646.jpg: بطريق أمام مبنى J. Edgar Hoover التابع لـ FBI.',e:'Camera photo 20180706_131646.jpg: a penguin in front of the J. Edgar Hoover FBI Building.',img:'e047'},
+{d:'2018-07-08 11:54',s:'photo',k:'penguin washington',a:'صور كاميرا بتاريخ 8 يوليو 2018 تحمل بيانات EXIF للجهاز samsung SM-G930V.',e:'Camera photos dated 8 July 2018 with EXIF data from the samsung SM-G930V.',img:'e015'},
+{d:'2018-07-19 11:22',s:'voice',k:'penguin buy',a:'بحث صوتي: «where can I get 30 penguins».',e:'Voice search: "where can I get 30 penguins".',img:'e014'},
+{d:'2018-08-29 15:21',s:'fb',k:'penguin steve skype',a:'محادثة Messenger مع ستيف دالاس انتهت بالانتقال إلى Skype.',e:'Messenger conversation with Steve Dallas that ended by moving to Skype.',img:'e020'},
+{d:'2018-09-07 19:26',s:'search',k:'penguin buy',a:'بحث: «where do I buy a penguin» ضمن 32 بحثًا عن الشراء.',e:'Search: "where do I buy a penguin", one of 32 buying searches.',img:'e016'},
+{d:'2018-09-20 19:07',s:'kik',k:'alexandra kik',a:'محادثة Kik مع alexandra495017: رفض تيرك الرابط وكتب «Sounds like a scam».',e:'Kik chat with alexandra495017: Turk refused the link and wrote "Sounds like a scam".',img:'e033'},
+{d:'',s:'file',k:'penguin darknet',a:'ملف «My shopping list.csv»: العنصر «penguin on the darknet» غير منجز وبكمية 4.',e:'"My shopping list.csv": item "penguin on the darknet", unchecked, quantity 4.',img:'e018'},
+{d:'',s:'mail',k:'penguin steve',a:'بريد مرسل إلى steve.dallas1010@gmail.com بعنوان «Penguins» ومرفق صورة بطاريق.',e:'Email sent to steve.dallas1010@gmail.com titled "Penguins" with a penguin photo attached.',img:'e029'},
+{d:'',s:'mail',k:'steve',a:'جهة اتصال Google باسم Steve Dallas.',e:'Google contact named Steve Dallas.',img:'e030'},
+{d:'',s:'map',k:'alexandria hilton',a:'بحث في خرائط Google عن «Hilton Alexandria Old Town».',e:'Google Maps search for "Hilton Alexandria Old Town".',img:'e004'},
+{d:'',s:'map',k:'washington',a:'بحث في الخرائط عن العنوان 420 10th St SW, Washington, DC.',e:'Maps search for 420 10th St SW, Washington, DC.',img:'e043'},
+{d:'',s:'kik',k:'alexandra',a:'جهة اتصال Kik باسم العرض «Alexandra Taylor».',e:'Kik contact with display name "Alexandra Taylor".',img:'e035'},
+{d:'',s:'search',k:'root iphone droid device',a:'عمليات بحث عن كسر حماية iPhone وعمل Root لهاتف Motorola Droid Maxx.',e:'Searches about jailbreaking an iPhone and rooting a Motorola Droid Maxx.',img:'e054'},
+{d:'',s:'photo',k:'email',a:'لقطة شاشة تُظهر حساب بريد آخر: ashtyler35@yahoo.com.',e:'Screenshot showing another email account: ashtyler35@yahoo.com.',img:'e053'}];
+const AXH={penguin:'Messenger 9/35',alexandria:'38',washington:'59',fbi:'38',darknet:'5',body:'15',steve:'68',alexandra:'31',buy:'32'};
+const KW=['penguin','alexandria','washington','fbi','darknet','buy','body','steve','alexandra'];
+let sf='all',kq='';
+const MON=['2017-12','2018-01','2018-02','2018-03','2018-04','2018-05','2018-06','2018-07','2018-08','2018-09','2018-10','—'];
+const fmt=d=>{if(!d)return L==='ar'?'دون تاريخ':'undated';const[y,m,dd]=d.slice(0,10).split('-');return `${dd}/${m}/${y.slice(2)} ${d.slice(11)}`};
+const rev=()=>{
+ $('#kw').innerHTML=KW.map(k=>`<button class="chip mono" type="button" data-k="${k}" aria-pressed="${kq===k}">${k}</button>`).join('');
+ $('#srcf').innerHTML=[['all',['كل المصادر','All sources']],...Object.entries(SRC)].map(([k,v])=>`<button class="chip" type="button" data-s="${k}" aria-pressed="${sf===k}">${B(v[0],v[1])}</button>`).join('');
+ const q=kq.toLowerCase().trim();
+ const r=EV.filter(x=>(sf==='all'||x.s===sf)&&(!q||(x.k+' '+x.a+' '+x.e).toLowerCase().includes(q)));
+ const cnt=MON.map(m=>r.filter(x=>m==='—'?!x.d:x.d.startsWith(m)).length);const cm=Math.max(1,...cnt);
+ $('#months').innerHTML=cnt.map(c=>`<div class="mo"><i style="height:${c?Math.max(10,c/cm*100):0}%"></i></div>`).join('');
+ $('#mol').innerHTML=MON.map(m=>`<span>${m==='—'?'—':m.slice(5)+'/'+m.slice(2,4)}</span>`).join('');
+ const ax=AXH[q];
+ $('#hits').innerHTML=`${r.length} / ${EV.length}`+(ax?` · AXIOM: ${esc(ax)}`:'');
+ $('#evl').innerHTML=r.length?r.map(x=>`<div class="ev"><time>${fmt(x.d)}</time><div><span class="tag" style="margin-inline-end:8px">${B(SRC[x.s][0],SRC[x.s][1])}</span>${B(x.a,x.e)}</div><button class="btn" type="button" data-img="${x.img}">${B('اللقطة','Screenshot')}</button></div>`).join(''):`<div class="empty">${B('لا توجد نتائج لهذه الكلمة. جرّب penguin أو FBI.','No results for this keyword. Try penguin or FBI.')}</div>`;
+};
+$('#q').addEventListener('input',e=>{kq=e.target.value;rev();});
+$('#kw').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;kq=kq===b.dataset.k?'':b.dataset.k;$('#q').value=kq;rev();});
+$('#srcf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){sf=b.dataset.s;rev();}});
+
+/* allegations */
+const VD={sup:['مدعوم بالأدلة','Supported','v-sup'],part:['مدعوم جزئيًا','Partly supported','v-part'],con:['تناقضه الأدلة','Contradicted','v-con'],no:['لم يثبت','Not established','v-no']};
+const ALG=[
+{q:['البلاغ: يتحدث تيرك مع آخرين عبر الإنترنت عن البطاريق. هل هذا صحيح؟ ومع من؟','Tip: Turk chats with people online about penguins. Has he? With whom?'],v:'sup',f:['نعم. تحادث مع ستيف دالاس على Messenger في 29 أغسطس 2018، ثم اتفقا على الانتقال إلى Skype وتبادلا بريدًا بعنوان «Penguins».','Yes. He chatted with Steve Dallas on Messenger on 29 August 2018, then they agreed to move to Skype and exchanged an email titled "Penguins".'],
+ ev:[['محادثة Messenger مع ستيف','Messenger chat with Steve',4],['بريد «Penguins» مع مرفق','"Penguins" email with attachment',3],['رابط دعوة Skype','Skype invite link',2],['رسالة Opus Penguin (2017)','Opus Penguin message (2017)',1]]},
+{q:['البلاغ: ينتج تيرك صورًا للبطاريق وعاد مؤخرًا من واشنطن وألكسندريا. كم عددها؟ وكيف؟ وأين؟','Tip: Turk produces penguin photos and recently returned from Washington and Alexandria. How many, how, and where?'],v:'part',f:['التُقطت صور بكاميرا الجهاز نفسه (EXIF: samsung SM-G930V) بين 6 و8 يوليو 2018، منها صورة أمام مبنى FBI. سبقتها في 4 يوليو عمليات بحث وزيارات لـ «Penguin Services Group» في ألكسندريا. قدّر التقرير الأصلي العدد بين 15 و30 صورة، منها نحو 5 في واشنطن؛ ولا يحدد بحث «30 penguins» العدد.','Photos were taken by the device\'s own camera (EXIF: samsung SM-G930V) between 6 and 8 July 2018, including one in front of the FBI building. On 4 July there were searches and visits to "Penguin Services Group" in Alexandria. The original report estimated 15 to 30 photos, about 5 in Washington; the "30 penguins" search does not establish the number.'],
+ ev:[['بيانات EXIF لكاميرا الجهاز','Device camera EXIF data',4],['صورة مبنى FBI (6 يوليو)','FBI building photo (6 July)',3],['زيارات Penguin Services Group','Penguin Services Group visits',2],['بحث خرائط فندق Hilton Alexandria','Hilton Alexandria map search',1],['عدد دقيق وأماكن موثقة لكل صورة (غير متوفر)','Exact count and documented location of each photo (not available)',4,1]]},
+{q:['البلاغ: يرتب تيرك مع ستيف دالاس لتسليم بطريق. هل حدث ذلك؟','Tip: Turk and Steve Dallas are arranging a penguin delivery. Are they?'],v:'part',f:['ثبتت نية الشراء (عمليات بحث، أمر صوتي عن darknet، وقائمة تسوق فيها «penguin on the darknet» بكمية 4)، وعرض تيرك على ستيف «I can hook you up». لكن لم يُعثر على ترتيب تسليم، لأن الحديث انتقل إلى Skype غير المستخرج.','Intent to buy is shown (searches, a darknet voice query, and a shopping list with "penguin on the darknet", quantity 4), and Turk offered Steve "I can hook you up". No delivery arrangement was found, because the talk moved to Skype, which was not acquired.'],
+ ev:[['«I can hook you up» والانتقال إلى Skype','"I can hook you up" and the move to Skype',3],['قائمة التسوق (الكمية 4)','Shopping list (quantity 4)',2],['أمر darknet الصوتي','Darknet voice query',2],['32 بحثًا عن الشراء','32 buying searches',1],['دليل على ترتيب التسليم عبر Skype أو البريد (غير متوفر)','Evidence of a delivery arranged on Skype or email (not available)',5,1]]},
+{q:['قول تيرك: لا يهتم بالبطاريق.','Turk says: he has no interest in penguins.'],v:'con',f:['غير صحيح. كتب لستيف «I happen to like penguins» و«I love baby penguins»، وبحث مرارًا عن البطاريق الصغيرة وشرائها.','Not true. He wrote to Steve "I happen to like penguins" and "I love baby penguins", and searched repeatedly for baby penguins and buying them.'],
+ ev:[['رسائله لستيف','His messages to Steve',4],['بحث «will I go to jail for having penguins»','"will I go to jail for having penguins" search',3],['عمليات بحث baby penguins','baby penguins searches',2]]},
+{q:['قول تيرك: لا يعرف ستيف دالاس ولم يتحدث معه.','Turk says: he does not know Steve Dallas and never spoke with him.'],v:'con',f:['غير صحيح. توجد محادثة كاملة بينهما، وستيف محفوظ في جهات اتصال Google، وتبادلا البريد. ذكر ستيف أنه درس في St. Joe\'s ورد تيرك «Small world»، دون أن يثبت ذلك أنهما في المدرسة نفسها. طلب تيرك صورة ليتأكد أن ستيف ليس شرطيًا.','Not true. There is a full conversation, Steve is saved in Google contacts, and they exchanged email. Steve said he went to St. Joe\'s and Turk replied "Small world", which does not prove they attended the same school. Turk asked for a photo to make sure Steve was not a police officer.'],
+ ev:[['المحادثة','The conversation',4],['جهة الاتصال المحفوظة','Saved contact',2],['البريد المتبادل','Exchanged email',2]]},
+{q:['قول تيرك: تحدث على Kik مع فتاة «مجنونة» اسمها أليكساندرا.','Turk says: he talked on Kik with a "crazy girl" named Alexandra.'],v:'sup',f:['صحيح. تعرفا على Omegle ثم تواصلا على Kik في 20 سبتمبر 2018. أرسلت روابط لموقع خارجي، فرفضها وكتب «Pls stop» و«Sounds like a scam». اسم العرض في جهة الاتصال «Alexandra Taylor»، ولا يعني ذلك بالضرورة أنه اسمها الحقيقي.','True. They met on Omegle, then talked on Kik on 20 September 2018. She sent links to an outside site; he refused, writing "Pls stop" and "Sounds like a scam". The contact\'s display name is "Alexandra Taylor", which is not necessarily her real name.'],
+ ev:[['محادثة Kik','Kik conversation',4],['جهة اتصال Kik','Kik contact',2]]},
+{q:['قول تيرك: وضعت أليكساندرا فيروسًا على هاتفه لأنه رأى صورة أو صورتين.','Turk says: Alexandra put a virus on his phone, since he saw one or two photos.'],v:'con',f:['لا تدعمه الأدلة. الصور موجودة في مجلد DCIM/Camera وتحمل بيانات EXIF لكاميرا الجهاز نفسه، وعددها أكبر بكثير من صورة أو صورتين، ولا يوجد ما يدل على أنه فتح الرابط.','Not supported. The photos are in DCIM/Camera and carry the device\'s own camera EXIF, there are far more than one or two, and nothing shows he opened the link.'],
+ ev:[['EXIF: samsung SM-G930V','EXIF: samsung SM-G930V',4],['المسار DCIM/Camera','DCIM/Camera path',3],['رفض الرابط في Kik','Link refused on Kik',2]]},
+{q:['هل توجد أدلة على نشاط في واشنطن العاصمة، ومنها أمام مبنى FBI؟','Is there evidence of activity in Washington, DC, including in front of the FBI?'],v:'sup',f:['نعم. بحث «washington dc penguins» و«tell me about the penguin experience in Washington DC»، وبحث خرائط عن عنوان في واشنطن، وصورة كاميرا لبطريق أمام مبنى J. Edgar Hoover بتاريخ 6 يوليو 2018.','Yes. Searches for "washington dc penguins" and "tell me about the penguin experience in Washington DC", a maps search for a Washington address, and a camera photo of a penguin in front of the J. Edgar Hoover Building dated 6 July 2018.'],
+ ev:[['صورة مبنى FBI','FBI building photo',4],['عمليات البحث عن واشنطن','Washington searches',2],['بحث العنوان في الخرائط','Address map search',1]]}];
+const ra2=()=>{$('#alg').innerHTML=ALG.map((a,i)=>{const v=VD[a.v];return `<article class="al"><div><span class="vd ${v[2]}">${B(v[0],v[1])}</span><h3>${B(a.q[0],a.q[1])}</h3><p style="margin:0;font-size:15.5px">${B(a.f[0],a.f[1])}</p></div><div><ul class="wl">${a.ev.map((x,j)=>`<li><label${x[3]?' style="opacity:.7"':''}><input type="checkbox" ${x[3]?'disabled':'checked'} data-a="${i}" data-w="${x[2]}" id="w${i}-${j}">${B(x[0],x[1])}</label></li>`).join('')}</ul><div class="meter"><i id="m${i}" style="width:100%"></i></div><div class="mlab" id="ml${i}"></div></div></article>`}).join('');ALG.forEach((a,i)=>upm(i));};
+const upm=i=>{const bx=[...document.querySelectorAll(`input[data-a="${i}"]`)];const tot=bx.reduce((s,b)=>s+ +b.dataset.w,0),on=bx.filter(b=>b.checked).reduce((s,b)=>s+ +b.dataset.w,0);const p=Math.round(on/tot*100);$('#m'+i).style.width=p+'%';
+ const lv=p>=75?['قوي','strong']:p>=40?['متوسط','moderate']:p>0?['ضعيف','weak']:['لا يوجد','none'];$('#ml'+i).innerHTML=B(`قوة الإسناد بالأدلة المحددة: ${p}% (${lv[0]})`,`Support from the ticked evidence: ${p}% (${lv[1]})`);};
+$('#alg').addEventListener('change',e=>{if(e.target.dataset.a)upm(+e.target.dataset.a);});
+
+/* chats */
+const CH={
+fb:{h:'Messenger · Jim Turk ↔ Steve Dallas · 29/08/18',n:['محادثة Facebook Messenger مستردة من بيانات Facebook السحابية.','Facebook Messenger chat recovered from the Facebook cloud return.'],m:[
+['S','15:21','yea i am actually'],['S','15:21','went to St. Joe\'s high school - I see you went to Washington'],['J','15:22','Cool. Small world. And yeah I happen to like penguins. Are you into them too?',1],['S','15:23','yea, i was hoping you\'d maybe able to get me some pics or maybe more'],['S','15:24','*be able'],['J','15:28','How do I know you are who you say you are? Send me a pic to prove you\'re not a cop',1],['S','15:29','yea no i don\'t want you thinking im a narc'],['S','15:29','ill trade pictures'],['S','15:30','[photo: penguins]'],['S','15:30','hopefully that\'s good enough'],['J','15:31','That\'s a pretty sick pic of penguins. Alright I think I believe you.'],['J','15:31','What kind of penguins are you into?'],['S','15:33','king penguins mainly, but really all of them are good too'],['J','15:37','I love baby penguins but I\'m not picky about the breed. As long as they are still a baby I\'m into it',1],['J','15:38','Check out this article about what it\'s like to actually hold a baby penguin. That\'s something I hope to do myself one day'],['J','15:44','What\'s your email? I can hook you up',1],['S','15:45','sweet - can we actually move this to skype and ill get you my email through that?',1],['S','15:45','facebook monitors everything and we\'ve said a lot already',1],['J','15:45','Yes good idea. Send me your info'],['S','15:47','https://join.skype.com/invite/…'],['S','15:48','i think that should work']]},
+kik:{h:'Kik · jimturk420 ↔ alexandra495017 · 20/09/18',n:['محادثة Kik مستردة من قاعدة بيانات التطبيق في صورة الجهاز.','Kik chat recovered from the app database in the device image.'],m:[
+['A','19:07','(no message content)'],['J','19:07','Hi'],['J','19:07','Its me'],['A','19:08','hey are you from omegle? :)'],['J','19:09','Yea!'],['A','19:09','nice! how are you?'],['J','19:10','I\'m good. How bout you?'],['A','19:14','do you use GIRLXGIRLX website? I place all my pictures there hehe :)'],['J','19:14','No',1],['J','19:14','Pls stop',1],['A','19:15','http://girlxgirlx.com/?…'],['J','19:16','No thank u',1],['A','19:17','visit and make free account and you\'ll be able to see my pictures...'],['A','19:18','you need to signup to see my profile and picture hun :('],['J','19:18','Oh'],['J','19:19','Sounds like a scam',1],['J','19:19','You like scamming people?']]},
+opus:{h:'Messenger · Jim Turk ↔ Opus Penguin · 04/12/17',n:['رسالة قصيرة واحدة. صُحح تفسير التقرير الأصلي: لا تربط الرسالة هذا الحساب بأي عملية شراء.','One short exchange. The original reading was corrected: nothing links this account to a purchase.'],m:[['J','15:43','Hi opus. It is your dad.',1],['O','15:43','Hi there.']]}};
+const NM={J:'Jim Turk',S:'Steve Dallas',A:'alexandra495017',O:'Opus Penguin'};
+let ck='fb',tmr=null,shown=0;
+const rc=()=>{clearInterval(tmr);tmr=null;const c=CH[ck];
+ $('#ctabs').innerHTML=[['fb','ستيف دالاس','Steve Dallas'],['kik','أليكساندرا (Kik)','Alexandra (Kik)'],['opus','Opus Penguin','Opus Penguin']].map(x=>`<button class="chip" type="button" data-c="${x[0]}" aria-pressed="${ck===x[0]}">${B(x[1],x[2])}</button>`).join('');
+ $('#cnote').innerHTML=`<p class="note">${B(c.n[0],c.n[1])}</p>`;
+ $('#chd').textContent=c.h;
+ $('#scr').innerHTML=c.m.map(m=>`<div class="msg ${m[0]==='J'?'r':'l'}${m[3]?' flag':''}"><small>${NM[m[0]]} · ${m[1]}</small>${m[2]==='[photo: penguins]'?'<img src="img/e025.jpg" alt="penguins photo">':esc(m[2])}</div>`).join('');
+ shown=c.m.length;};
+const msgs=()=>[...document.querySelectorAll('#scr .msg')];
+const nxt=()=>{const ms=msgs();if(shown>=ms.length){clearInterval(tmr);tmr=null;return}ms[shown].classList.remove('hid');shown++;const s=$('#scr');s.scrollTop=s.scrollHeight;};
+$('#play').addEventListener('click',()=>{clearInterval(tmr);msgs().forEach(m=>m.classList.add('hid'));shown=0;$('#scr').scrollTop=0;nxt();tmr=setInterval(nxt,2200/ +$('#spd').value);});
+$('#stepb').addEventListener('click',()=>{clearInterval(tmr);tmr=null;if(shown>=msgs().length){msgs().forEach(m=>m.classList.add('hid'));shown=0;}nxt();});
+$('#spd').addEventListener('input',()=>{if(tmr){clearInterval(tmr);tmr=setInterval(nxt,2200/ +$('#spd').value);}});
+$('#ctabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){ck=b.dataset.c;rc();}});
+
+/* exif indicators */
+const IND=[
+['الطراز في EXIF: SM-G930V، وهو طراز الهاتف المضبوط','EXIF model SM-G930V matches the seized phone',1],
+['المسار DCIM/Camera هو مجلد كاميرا الجهاز','The DCIM/Camera path is the device camera folder',1],
+['إصدار البرنامج G930VVRU4CRE5 هو نظام الجهاز نفسه','Software G930VVRU4CRE5 is the device\'s own firmware',1],
+['أسماء الملفات بنمط الكاميرا 20180706_131646','Filenames follow the camera pattern 20180706_131646',1],
+['أماكن الصور تطابق عمليات البحث (واشنطن، FBI)','Photo locations match the searches (Washington, FBI)',1],
+['رفض تيرك الرابط في Kik ولا دليل على فتحه','Turk refused the Kik link and nothing shows it was opened',1],
+['عدد الصور يتجاوز «صورة أو صورتين» بكثير','The photo count is far above "one or two"',1]];
+let done=new Set();
+const ri=()=>{$('#ind').innerHTML=IND.map((x,i)=>`<button type="button" data-i="${i}" ${done.has(i)?'data-done':''}><span>${B(x[0],x[1])}</span><span class="r">${done.has(i)?B('يدعم: الكاميرا','Supports: camera'):B('افحص','Check')}</span></button>`).join('');
+ const p=50+done.size/IND.length*50;$('#knob').style.insetInlineStart=`calc(${p}% - 11px)`;};
+$('#ind').addEventListener('click',e=>{const b=e.target.closest('button');if(b){done.add(+b.dataset.i);ri();}});
+$('#indall').addEventListener('click',()=>{IND.forEach((x,i)=>done.add(i));ri();});
+$('#thumbs').innerHTML=['e047','e015','e041'].map(i=>`<button type="button" data-img="${i}"><img src="img/${i}.jpg" alt=""></button>`).join('');
+
+/* leads */
+const LEADS=[
+{t:['عمليات بحث عن التخلص من جثة','Searches about disposing of a body'],d:'05/02/18 – 21/06/18',x:['عُثر على عمليات بحث وأوامر صوتية مثل «how do I hide a dead body». ذكر التقرير الأصلي أنها «تثبت» ارتكاب جريمة قتل، وتم تعديل ذلك: هي مؤشر خطير يستدعي إبلاغ الجهات المختصة والتحقق من بلاغات المفقودين، لكنها وحدها لا تثبت وقوع جريمة.','Searches and voice queries such as "how do I hide a dead body" were found. The original report said they "prove" a murder; this was revised: they are a serious indicator that should be referred and checked against missing-person reports, but on their own they do not prove a crime.'],img:'e052'},
+{t:['رمز Telegram دون تطبيق','Telegram code with no app'],d:'12/04/18',x:['وصلت رسالة SMS برمز تحقق Telegram، ولا يوجد التطبيق على الجهاز. قد يعني ذلك حذف التطبيق، أو تفعيله على جهاز آخر برقم الهاتف نفسه.','An SMS with a Telegram verification code arrived, but the app is not on the device. It may have been deleted, or activated on another device with the same number.'],img:'e056'},
+{t:['أجهزة أخرى','Other devices'],d:'',x:['بحث عن عمل Root لهاتف Motorola Droid Maxx وكسر حماية iPhone، ما يشير إلى امتلاك أجهزة أخرى قد تحتوي أدلة.','Searches about rooting a Motorola Droid Maxx and jailbreaking an iPhone suggest other devices that may hold evidence.'],img:'e054'},
+{t:['حساب بريد آخر','Another email account'],d:'',x:['تُظهر لقطة شاشة على الجهاز حسابًا باسم ashtyler35@yahoo.com، غير الحساب المرتبط بالهاتف.','A screenshot on the device shows an account named ashtyler35@yahoo.com, separate from the one linked to the phone.'],img:'e053'}];
+$('#leadg').innerHTML=LEADS.map(l=>`<div class="card lead-c"><h3>${B(l.t[0],l.t[1])}${l.d?` <span class="tag" dir="ltr">${l.d}</span>`:''}</h3><p style="font-size:15.5px">${B(l.x[0],l.x[1])}</p><button class="btn" type="button" data-img="${l.img}">${B('اللقطة','Screenshot')}</button></div>`).join('');
+
+const RECS=[['هاتف ستيف دالاس','Steve Dallas\'s phone','للتحقق من دوره ومن المحادثات اللاحقة.','To check his role and the later conversations.'],['سجلات Skype','Skype records','طلب رسمي لمحتوى المحادثة بعد 29 أغسطس 2018.','A legal request for the conversation content after 29 August 2018.'],['كاميرات فندق Hilton Alexandria','Hilton Alexandria cameras','لمطابقة وجود تيرك مع تواريخ 4 إلى 8 يوليو 2018.','To match Turk\'s presence with 4 to 8 July 2018.'],['استخراج نظام ملفات كامل','Full file-system extraction','لاستعادة البيانات المحذوفة التي لا يصل إليها الاستخراج المنطقي.','To recover deleted data that a logical extraction cannot reach.'],['حسابات Telegram وashtyler35','Telegram and ashtyler35 accounts','طلبات رسمية لمزودي الخدمة.','Legal requests to the service providers.'],['توثيق قيم التجزئة','Record hash values','لصورة الجهاز كاملة ضمن سلسلة الحيازة.','For the whole device image as part of the chain of custody.']];
+$('#recs').innerHTML=RECS.map(r=>`<div><span class="tag">${RECS.indexOf(r)+1}</span><span><b>${B(r[0],r[1])}</b> ${B(r[2],r[3])}</span></div>`).join('');
+
+const FX=[
+['توحيد الأسماء','Names made consistent','ورد اسم «Steve Dulles» و«Türk» في مواضع، وتم توحيدهما إلى Steve Dallas وTurk كما في الأدلة. وتم تصحيح عنوان قسم «Steve Information» لأنه يتحدث عن أليكساندرا.','"Steve Dulles" and "Türk" appeared in places; both were unified to Steve Dallas and Turk as in the evidence. The "Steve Information" heading was fixed, since that section is about Alexandra.'],
+['مصادر الأدلة','Evidence sources','ذكر التقرير استخراجًا منطقيًا للهاتف فقط، بينما جاءت معظم الأدلة من بيانات Google وFacebook السحابية. تم توضيح المصادر الثلاثة.','The report mentioned only a logical extraction of the phone, while most evidence came from Google and Facebook cloud returns. The three sources were spelled out.'],
+['الاستنتاجات المبالغ فيها','Overstated conclusions','عبارات مثل «هذا يثبت» و«يعني أنه يملك بطاريق» استُبدلت بصياغة تميّز بين الإثبات والمؤشر. وبحث «30 penguins» لا يحدد العدد.','Phrases such as "this proves" and "means he owns penguins" were replaced with wording that separates proof from indication. The "30 penguins" search does not set the number.'],
+['تفسير Opus Penguin','Reading of Opus Penguin','وصفه التقرير بأنه «البطريق المقصود» بالشراء، بينما الرسالة الوحيدة (ديسمبر 2017) تقول «It is your dad» ولا تذكر شراء.','The report called it "the intended penguin" for purchase, but the only exchange (December 2017) says "It is your dad" and mentions no purchase.'],
+['قائمة التسوق','Shopping list','العنصر «penguin on the darknet» غير منجز وكميته 4، وليس «آخر مهمة» كما ورد.','The item "penguin on the darknet" is unchecked with quantity 4, not "the last task" as written.'],
+['ادعاء الفيروس','The virus claim','أضيف دليل EXIF ومسار DCIM/Camera الذي يبين أن الصور التقطتها كاميرا الجهاز.','EXIF evidence and the DCIM/Camera path were added, showing the photos were taken by the device camera.'],
+['المدرسة المشتركة','The shared school','المحادثة لا تثبت أنهما درسا في المدرسة نفسها؛ تمت إعادة الصياغة.','The chat does not prove they went to the same school; it was reworded.'],
+['خطأ في المنطق','A logic slip','«لماذا لم تحظرها أليكساندرا» صُححت إلى: لماذا لم يحظر تيرك أليكساندرا.','"Why did Alexandra not block her" was corrected to: why did Turk not block Alexandra.'],
+['جريمة القتل','The murder claim','عمليات البحث عن إخفاء جثة صارت مؤشرًا يستدعي المتابعة بدل «إثبات» القتل.','Searches about hiding a body became an indicator for follow-up instead of "proof" of murder.'],
+['صياغة الخاتمة','Wording of the conclusion','حُذفت مخاطبة المتهم مباشرة وصيغة المتكلم والحكم على شخصيته، واستُبعد رفض إعطاء الرمز كدليل.','Direct address to the suspect, first-person voice and judgements of his personality were removed, and refusing the passcode was dropped as evidence.'],
+['التواريخ والسياق','Dates and context','أضيف تاريخ ووقت لكل دليل وخط زمني، وحُذفت جملة غير ذات صلة عن موطن البطاريق.','A date and time were added to each item and a timeline built; an irrelevant line about where penguins live was removed.'],
+['الخصوصية','Privacy','تم إخفاء مسار الحاسوب الشخصي في خانة Evidence number من اللقطات، وحُذف الرقم الجامعي وأسماء المشرفين.','The personal computer path in the Evidence number field was blurred in screenshots, and the student ID and supervisor names were removed.']];
+$('#fx').innerHTML=FX.map(f=>`<li><div><b>${B(f[0],f[1])}</b>${B(f[2],f[3])}</div></li>`).join('');
+
+const GAL=[['e002','الملف الشخصي على Facebook','Facebook profile'],['e003','نتائج Messenger','Messenger results'],['e004','بحث Hilton Alexandria','Hilton Alexandria search'],['e006','Penguin Services Group'],['e011','Penguin Staffing (Indeed)'],['e007','will I go to jail…'],['e009','alexandria penguins'],['e014','where can I get 30 penguins'],['e015','صور الكاميرا وEXIF','Camera photos and EXIF'],['e016','where do I buy a penguin'],['e017','darknet (Assistant)'],['e018','My shopping list.csv'],['e019','Opus Penguin'],['e021','baby penguins'],['e022','St. Joe\'s'],['e024','not a cop'],['e026','king penguins'],['e027','Skype'],['e028','Skype invite'],['e029','Gmail: Penguins'],['e030','Steve Dallas contact'],['e031','Kik: Hi'],['e032','Kik: Omegle'],['e034','Kik: scam'],['e036','Kik: link'],['e035','Alexandra Taylor'],['e041','Penguin.jpg'],['e042','washington dc penguins'],['e043','420 10th St SW'],['e046','fbi.gov'],['e047','FBI building'],['e048','penguin photo'],['e049','dead body (voice)'],['e050','hide a dead body'],['e051','Assistant'],['e052','dispose of body'],['e053','ashtyler35'],['e054','Droid Maxx / iPhone'],['e056','Telegram code']];
+$('#gal').innerHTML=GAL.map(g=>`<button type="button" data-img="${g[0]}"><img src="img/${g[0]}.jpg" alt="" loading="lazy"><span>${g[2]?B(g[1],g[2]):esc(g[1])}</span></button>`).join('');
+const gs=d=>{const g=$('#gal');const dir=getComputedStyle(g).direction==='rtl'?-1:1;g.scrollBy({left:d*dir*280,behavior:'smooth'});};
+$('#gp').addEventListener('click',()=>gs(-1));$('#gn').addEventListener('click',()=>gs(1));
+$('#gal').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')gs(-1);if(e.key==='ArrowRight')gs(1);});
+
+/* quiz */
+const QZ=[
+[['ما الأداة المستخدمة في المعالجة والتحليل؟','Which tool was used for processing and analysis?'],[['Magnet AXIOM','Magnet AXIOM'],['Autopsy','Autopsy'],['FTK Imager','FTK Imager'],['Wireshark','Wireshark']],0,['تظهر AXIOM Process وAXIOM Examine في كل اللقطات.','AXIOM Process and Examine appear in every screenshot.']],
+[['ما الذي يدحض ادعاء الفيروس بقوة؟','What most strongly refutes the virus claim?'],[['أن أليكساندرا أرسلت رابطًا','That Alexandra sent a link'],['بيانات EXIF لكاميرا الجهاز ومسار DCIM/Camera','The device camera EXIF and DCIM/Camera path'],['وجود 11,094 صورة','There are 11,094 pictures'],['رفض إعطاء الرمز','Refusing the passcode']],1,['تبين البيانات الوصفية أن الكاميرا نفسها التقطت الصور.','The metadata shows the phone\'s own camera took the photos.']],
+[['لماذا لا تثبت عمليات البحث عن إخفاء جثة وقوع قتل؟','Why don\'t searches about hiding a body prove a murder?'],[['لأنها حُذفت','Because they were deleted'],['لأنها مؤشر يحتاج أدلة مساندة','Because they are an indicator that needs corroboration'],['لأنها بالصوت','Because they were spoken'],['لأنها قديمة','Because they are old']],1,['البحث يدل على اهتمام أو نية، لا على فعل وقع.','A search shows interest or intent, not that an act happened.']],
+[['إلى أين انتقل حديث تيرك وستيف؟','Where did Turk and Steve move their conversation?'],[['Kik','Kik'],['Telegram','Telegram'],['Skype','Skype'],['WhatsApp','WhatsApp']],2,['قال ستيف إن Facebook يراقب كل شيء وأرسل رابط Skype.','Steve said Facebook monitors everything and sent a Skype link.']],
+[['ماذا يرجح وصول رمز Telegram مع غياب التطبيق؟','What does a Telegram code with no app suggest?'],[['خطأ في AXIOM','An AXIOM error'],['حذف التطبيق أو تفعيله على جهاز آخر','The app was deleted or activated on another device'],['أن الرسالة مزيفة','The message is fake'],['لا شيء','Nothing']],1,['لذلك يوصى باستخراج كامل وطلب بيانات من Telegram.','Hence a full extraction and a Telegram data request are recommended.']]];
+let ans={};
+const rq=()=>{$('#qz').innerHTML=QZ.map((q,i)=>`<div class="qq"><b>${i+1}. ${B(q[0][0],q[0][1])}</b><div class="opts">${q[1].map((o,j)=>{const a=ans[i];const c=a===undefined?'':j===q[2]?'ok':j===a?'bad':'';return `<button type="button" class="${c}" data-q="${i}" data-o="${j}" ${a!==undefined?'disabled':''}>${B(o[0],o[1])}</button>`}).join('')}</div>${ans[i]!==undefined?`<div class="fb">${ans[i]===q[2]?B('إجابة صحيحة. ','Correct. '):B('غير صحيح. ','Not quite. ')}${B(q[3][0],q[3][1])}</div>`:''}</div>`).join('');
+ $('#score').textContent=`${Object.entries(ans).filter(([i,a])=>QZ[i][2]===a).length} / ${QZ.length}`;};
+$('#qz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b){ans[b.dataset.q]=+b.dataset.o;rq();}});
+$('#qr').addEventListener('click',()=>{ans={};rq();});
+
+/* lightbox */
+const dlg=$('#dlg');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-img]');if(!b)return;$('#dimg').src=`img/${b.dataset.img}.jpg`;const g=GAL.find(x=>x[0]===b.dataset.img);$('#dcap').textContent=g?(g[2]?(L==='ar'?g[1]:g[2]):g[1]):'';try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}});
+$('#dclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+
+/* language */
+const setL=l=>{L=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';$('#lang').textContent=l==='ar'?'EN':'عربي';try{localStorage.setItem('turk-lang',l)}catch(e){}rev();};
+$('#lang').addEventListener('click',()=>setL(L==='ar'?'en':'ar'));
+rc();ri();ra2();rq();setL(L);
+}
+</script>
+</body>
+</html>
